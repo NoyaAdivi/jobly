@@ -1,27 +1,10 @@
-/* Service worker: makes Jobly an installable app that also opens offline. */
-const VERSION = 'jobly-v1';
-const SHELL = ['/', '/assets/style.css', '/assets/app.js', '/assets/a11y.js', '/assets/i18n.js', '/assets/motion.js', '/assets/logo.svg', '/manifest.webmanifest', '/assets/icons/icon-192.png'];
-
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => Promise.all(SHELL.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
-});
-
-self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
-});
-
-self.addEventListener('fetch', (e) => {
-  const req = e.request, url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
-  if (req.mode === 'navigate') {
-    // pages: fresh from the network, cached copy when offline
-    e.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); return res; })
-      .catch(() => caches.match(req).then((r) => r || caches.match('/'))));
-    return;
-  }
-  // files: cached copy right away, refreshed in the background
-  e.respondWith(caches.match(req).then((hit) => {
-    const net = fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; }).catch(() => hit);
-    return hit || net;
-  }));
+const V = 'jobly-v1';
+const SHELL = ["./", "index.html", "styles.css", "app.css", "core.js", "faq.js", "noya-kit.js", "noya-app.js", "fx.js", "icon.svg", "logo.svg", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest", "jobs.js", "app.js"];
+self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL))); self.skipWaiting(); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x))))); self.clients.claim(); });
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(V).then(c => c.put(e.request, cp)); return r; })
+    .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
 });

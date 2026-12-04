@@ -1,25 +1,31 @@
 {
-  "name": "Jobly · משרות סטודנט",
+  "name": "Jobly · עבודה לסטודנטים",
   "short_name": "Jobly",
-  "description": "חיפוש משרות סטודנט מכל האתרים, מעקב הגשות וניסוח עם AI.",
-  "id": "/",
-  "start_url": "/",
-  "scope": "/",
-  "display": "standalone",
-  "orientation": "any",
-  "background_color": "#FFF7F3",
-  "theme_color": "#8B7BFF",
+  "description": "Jobly: מוצאים משרת סטודנט, עוקבים אחרי כל מועמדות וכותבים מכתבים מקצועיים בעזרת AI.",
   "lang": "he",
   "dir": "rtl",
-  "categories": ["productivity", "business", "education"],
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5faff",
+  "theme_color": "#F5FAFF",
   "icons": [
-    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ],
-  "shortcuts": [
-    { "name": "חיפוש משרות", "short_name": "Search", "url": "/#/search", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "המעקב שלי", "short_name": "Tracker", "url": "/#/tracker", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "ניסוח", "short_name": "Write", "url": "/#/write", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

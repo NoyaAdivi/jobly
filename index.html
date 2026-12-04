@@ -1,355 +1,69 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Jobly · משרות סטודנט בלי כאב ראש</title>
-  <meta name="description" content="חיפוש משרות סטודנט מכל האתרים במקום אחד, מעקב אחרי הגשות וניסוח מכתבי פנייה והודעות למגייסים עם בינה מלאכותית.">
-  <meta name="author" content="Noya Adivi">
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#8B7BFF">
-  <meta name="application-name" content="Jobly">
-  <meta name="apple-mobile-web-app-title" content="Jobly">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Jobly">
-  <meta property="og:title" content="Jobly · משרות סטודנט בלי כאב ראש">
-  <meta property="og:description" content="מחפשים, מגישים ועוקבים. והניסוחים? עלינו. חינם ופרטי.">
-  <meta property="og:image" content="https://jobly-noya.vercel.app/docs/images/social-preview-he.jpg">
-  <meta property="og:locale" content="he_IL">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    // apply saved theme, language and accessibility settings before the first paint
-    try {
-      const p = JSON.parse(localStorage.getItem('jobly-prefs') || '{}');
-      if (p.theme) document.documentElement.dataset.theme = p.theme;
-      for (const k of ['contrast', 'still', 'links', 'plain']) if (p[k]) document.documentElement.classList.add('a11y-' + k);
-      if (p.size) document.documentElement.style.setProperty('--scale', p.size);
-      if (localStorage.getItem('jobly-lang') === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
-    } catch (e) {}
-  </script>
-  <link rel="stylesheet" href="assets/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jobly · עבודה לסטודנטים</title>
+<meta name="description" content="Jobly: מוצאים משרת סטודנט, עוקבים אחרי כל מועמדות וכותבים מכתבים מקצועיים בעזרת AI.">
+<meta name="theme-color" content="#F5FAFF">
+<meta name="color-scheme" content="light dark">
+<meta name="application-name" content="Jobly">
+<meta name="apple-mobile-web-app-title" content="Jobly">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Jobly · עבודה לסטודנטים">
+<meta property="og:description" content="Jobly: מוצאים משרת סטודנט, עוקבים אחרי כל מועמדות וכותבים מכתבים מקצועיים בעזרת AI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://noyaadivi.github.io/jobly/">
+<meta property="og:image" content="https://noyaadivi.github.io/jobly/docs/social/jobly-linkedin-he.png">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://noyaadivi.github.io/jobly/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+<script>(function(){try{if(localStorage.getItem('jobly:lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}})();</script>
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('noya-kit:theme'));if(!t&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 </head>
 <body>
-  <a href="#main" class="skip" data-en="Skip to content">דילוג לתוכן</a>
-  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
+<div class="bg" aria-hidden="true">
+  <div class="blobs"><span></span><span></span><span></span><span></span></div>
+  <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span><span class="spark s4">✦</span><span class="spark s5">✦</span>
+  <span class="floaty f1">💼</span><span class="floaty f2">🎓</span><span class="floaty f3">✉️</span><span class="floaty f4">🚀</span>
+</div>
 
-  <header class="site-head">
-    <a href="#/" class="brand" aria-label="Jobly, דף הבית" data-en-label="Jobly, home page">
-      <img src="assets/logo.svg" alt="" width="40" height="40"><span>jobly</span>
-    </a>
-    <nav aria-label="ניווט ראשי" data-en-label="Main navigation">
-      <a href="#/" data-nav="home" data-en="Home">בית</a>
-      <a href="#/search" data-nav="search" data-en="Search">חיפוש</a>
-      <a href="#/tracker" data-nav="tracker" data-en="My tracker">המעקב שלי</a>
-      <a href="#/write" data-nav="write" data-en="Write">ניסוח</a>
-      <a href="#/profile" data-nav="profile" data-en="My profile">הפרופיל שלי</a>
-      <a href="#/faq" data-nav="faq" data-en="FAQ">שאלות</a>
-    </nav>
-    <div class="head-tools">
-      <button id="lang" class="icon-btn lang-btn" type="button" aria-label="Switch to English" data-en-label="להחלפה לעברית">EN</button>
-      <button id="theme" class="icon-btn" type="button" aria-label="מצב כהה או בהיר" data-en-label="Dark or light mode">🌙</button>
-    </div>
-  </header>
+<header class="topbar"></header>
 
-  <main id="main" tabindex="-1">
-    <!-- HOME -->
-    <section class="view" data-view="home">
-      <div class="hero">
-        <span class="pill reveal" data-en="✨ For students hunting their first tech job">✨ לסטודנטים שמחפשים את המשרה הראשונה</span>
-        <h1 class="reveal" data-en="Looking for a student job?<br><span class=&quot;grad&quot;>Jobly makes it easy.</span>">מחפשים משרת סטודנט?<br><span class="grad">Jobly עושה את זה קליל.</span></h1>
-        <p class="lead reveal" data-en="Every job board in one click, a tracker that remembers where you applied, and AI that writes cover letters and recruiter messages that sound just like you.">כל אתרי הדרושים בלחיצה אחת, לוח מעקב שזוכר בשבילך איפה הגשת, ובינה מלאכותית שמנסחת מכתבי פנייה והודעות למגייסים שנשמעים בדיוק כמוך.</p>
-        <div class="row reveal">
-          <a class="btn primary" href="#/search" data-en="🔎 Start searching">🔎 בואו נחפש</a>
-          <a class="btn ghost" href="#/write" data-en="✍️ Write something">✍️ לנסח משהו</a>
-        </div>
-      </div>
-      <div class="stats reveal" id="home-stats"></div>
-      <div class="cards3">
-        <a class="feature reveal" href="#/search"><b>🔎</b><h3 data-en="All job boards at once">חיפוש מרוכז</h3><p data-en="LinkedIn, Indeed, AllJobs, Drushim, Comeet and more. Pick a role and a city and open them all together.">LinkedIn, Indeed, AllJobs, Drushim, Comeet ועוד. בוחרים תחום ועיר, ופותחים הכל בבת אחת.</p></a>
-        <a class="feature reveal" href="#/tracker"><b>📋</b><h3 data-en="Application tracker">מעקב הגשות</h3><p data-en="A colorful board from saved to offer. Drag a card, set a reminder and never forget a recruiter again.">לוח צבעוני משמורות ועד הצעה. גוררים כרטיס, מוסיפים תזכורת, ולא שוכחים אף מגייס.</p></a>
-        <a class="feature reveal" href="#/write"><b>✍️</b><h3 data-en="Smart writing">ניסוח חכם</h3><p data-en="Cover letters, LinkedIn messages, application answers and thank-you emails, tailored to the job and to you.">מכתב פנייה, הודעה בלינקדין, תשובה לשאלה או מייל תודה. מותאם למשרה ולפרופיל שלך.</p></a>
-      </div>
-      <div class="steps reveal">
-        <h2 class="section-title" data-en="How it works">איך זה עובד</h2>
-        <ol>
-          <li><b>1</b><span data-en="Fill in your profile once">ממלאים פרופיל פעם אחת</span></li>
-          <li><b>2</b><span data-en="Search every board in one click">מחפשים בכל האתרים בלחיצה</span></li>
-          <li><b>3</b><span data-en="Save jobs to the tracker">שומרים משרות במעקב</span></li>
-          <li><b>4</b><span data-en="Let AI write, then apply">הבינה מנסחת, ואתם מגישים</span></li>
-        </ol>
-      </div>
-    </section>
+<main id="main" tabindex="-1"><noscript><p style="padding:24px;text-align:center">כדי להשתמש ב־Jobly צריך להפעיל JavaScript בדפדפן 🙂 · Jobly needs JavaScript turned on</p></noscript></main>
 
-    <!-- SEARCH -->
-    <section class="view" data-view="search" hidden>
-      <h1 class="title reveal" data-en="🔎 Search every board">🔎 חיפוש מרוכז</h1>
-      <p class="sub reveal" data-en="Choose what you are looking for and Jobly builds a ready search on every site.">בוחרים מה מחפשים, ו-Jobly בונה חיפוש מוכן בכל אתר.</p>
-      <div class="card reveal">
-        <label class="field"><span data-en="What are you looking for?">מה מחפשים?</span>
-          <input id="q" type="text" placeholder="למשל: Software Engineer Student" data-en-ph="e.g. Software Engineer Student">
-        </label>
-        <div class="chips" id="q-chips" role="group" aria-label="הצעות מהירות" data-en-label="Quick suggestions"></div>
-        <div class="grid2">
-          <label class="field"><span data-en="Where?">איפה?</span>
-            <select id="loc">
-              <option value="Israel" data-en="All of Israel">כל הארץ</option>
-              <option value="Tel Aviv" data-en="Tel Aviv and center">תל אביב והמרכז</option>
-              <option value="Herzliya" data-en="Herzliya">הרצליה</option>
-              <option value="Petah Tikva" data-en="Petah Tikva">פתח תקווה</option>
-              <option value="Ra'anana" data-en="Ra'anana">רעננה</option>
-              <option value="Haifa" data-en="Haifa">חיפה</option>
-              <option value="Jerusalem" data-en="Jerusalem">ירושלים</option>
-              <option value="Be'er Sheva" data-en="Be'er Sheva">באר שבע</option>
-            </select>
-          </label>
-          <label class="field"><span data-en="Posted">מתי פורסם?</span>
-            <select id="age">
-              <option value="86400" data-en="Past 24 hours">ביממה האחרונה</option>
-              <option value="604800" selected data-en="Past week">בשבוע האחרון</option>
-              <option value="2592000" data-en="Past month">בחודש האחרון</option>
-            </select>
-          </label>
-        </div>
-        <div class="row">
-          <button class="btn primary" id="open-all" type="button" data-en="🚀 Open all sites">🚀 לפתוח את כל האתרים</button>
-          <button class="btn ghost" id="add-from-search" type="button" data-en="➕ Found one, add to tracker">➕ מצאתי משרה, להוסיף למעקב</button>
-        </div>
-        <p class="hint" data-en="If your browser blocks pop-ups, click each site below.">אם הדפדפן חוסם חלונות קופצים, אפשר ללחוץ על כל אתר בנפרד למטה.</p>
-      </div>
-      <div class="sites" id="sites"></div>
-    </section>
+<footer class="site-foot"></footer>
 
-    <!-- TRACKER -->
-    <section class="view" data-view="tracker" hidden>
-      <div class="title-row reveal">
-        <h1 class="title" data-en="📋 My tracker">📋 המעקב שלי</h1>
-        <div class="row">
-          <button class="btn primary" id="add-job" type="button" data-en="➕ New job">➕ משרה חדשה</button>
-          <button class="btn ghost" id="export" type="button" data-en="⬇️ Backup">⬇️ גיבוי</button>
-          <label class="btn ghost file-btn" tabindex="0" role="button"><span data-en="⬆️ Restore">⬆️ שחזור</span><input id="import" type="file" accept="application/json"></label>
-        </div>
-      </div>
-      <label class="field search-field reveal"><span class="vh" data-en="Search the tracker">חיפוש במעקב</span>
-        <input id="filter" type="search" placeholder="חיפוש לפי חברה או תפקיד..." data-en-ph="Search by company or role...">
-      </label>
-      <p class="hint reveal" data-en="Tip: drag cards between columns, or focus a card and use the arrow keys.">טיפ: גוררים כרטיסים בין העמודות, או עומדים על כרטיס ומזיזים עם החצים.</p>
-      <div class="board" id="board"></div>
-    </section>
+<button class="fab" id="fab" data-act="fab" aria-label="הוספה" hidden><span>+</span></button>
+<nav class="tabbar" id="tabbar" aria-label="ניווט ראשי"></nav>
 
-    <!-- WRITE -->
-    <section class="view" data-view="write" hidden>
-      <h1 class="title reveal" data-en="✍️ Smart writing">✍️ ניסוח חכם</h1>
-      <p class="sub reveal" data-en="Pick what to write, add a little about the job, and AI writes it based on your profile.">בוחרים מה לנסח, ממלאים קצת על המשרה, והבינה המלאכותית כותבת לפי הפרופיל שלך.</p>
-      <div class="write-grid">
-        <div class="card reveal">
-          <div class="chips kinds" id="kinds" role="radiogroup" aria-label="סוג הטקסט" data-en-label="Text type"></div>
-          <label class="field"><span data-en="Job from your tracker (optional)">משרה מהמעקב (לא חובה)</span>
-            <select id="w-job"></select>
-          </label>
-          <div class="grid2">
-            <label class="field"><span data-en="Company">חברה</span><input id="w-company" type="text" placeholder="למשל: Wix" data-en-ph="e.g. Wix"></label>
-            <label class="field"><span data-en="Role">תפקיד</span><input id="w-role" type="text" placeholder="למשל: Student Software Engineer" data-en-ph="e.g. Student Software Engineer"></label>
-          </div>
-          <label class="field"><span data-en="Job description or question">תיאור המשרה או השאלה</span>
-            <textarea id="w-desc" rows="6" placeholder="הדביקו כאן את תיאור המשרה, או את השאלה מטופס ההגשה" data-en-ph="Paste the job description, or the question from the application form"></textarea>
-          </label>
-          <div class="grid2">
-            <label class="field"><span data-en="Language">שפה</span>
-              <select id="w-lang"><option value="he">עברית</option><option value="en">English</option></select>
-            </label>
-            <label class="field"><span data-en="Tone">טון</span>
-              <select id="w-tone">
-                <option value="professional" data-en="Professional and pleasant">מקצועי ונעים</option>
-                <option value="warm" data-en="Warm and personal">חם ואישי</option>
-                <option value="short" data-en="Short and to the point">קצר ולעניין</option>
-                <option value="confident" data-en="Confident and enthusiastic">בטוח ונלהב</option>
-              </select>
-            </label>
-          </div>
-          <label class="field"><span data-en="Anything else? (optional)">משהו נוסף? (לא חובה)</span>
-            <input id="w-extra" type="text" placeholder="למשל: להדגיש פרויקט מסוים, הכרתי את המגייסת בכנס" data-en-ph="e.g. highlight a project, I met the recruiter at a meetup">
-          </label>
-          <button class="btn primary wide" id="gen" type="button" data-en="✨ Write it for me">✨ לנסח לי</button>
-          <p class="hint" id="profile-hint"></p>
-        </div>
-        <div class="card out reveal" aria-live="polite">
-          <div class="title-row">
-            <h2 class="h3" data-en="Your text">הטקסט שלך</h2>
-            <div class="row">
-              <button class="btn ghost sm" id="copy" type="button" data-en="📋 Copy">📋 העתקה</button>
-              <button class="btn ghost sm" id="regen" type="button" data-en="🔄 Another version">🔄 גרסה אחרת</button>
-              <button class="btn ghost sm" id="save-draft" type="button" data-en="💾 Save to job">💾 לשמור במשרה</button>
-            </div>
-          </div>
-          <div id="loader" class="loader" hidden role="status" aria-label="מנסח..." data-en-label="Writing..."><i></i><i></i><i></i></div>
-          <label class="vh" for="output" data-en="Generated text">הטקסט שנוצר</label>
-          <textarea id="output" rows="16" placeholder="כאן יופיע הטקסט. אפשר גם לערוך אותו ישירות." data-en-ph="Your text will appear here. You can edit it directly."></textarea>
-          <p class="hint" id="out-note"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROFILE -->
-    <section class="view" data-view="profile" hidden>
-      <h1 class="title reveal" data-en="👩‍💻 My profile">👩‍💻 הפרופיל שלי</h1>
-      <p class="sub reveal" data-en="Fill it in once and every draft builds on it. Saved only in your browser.">ממלאים פעם אחת, וכל ניסוח מתבסס על זה. נשמר רק בדפדפן שלך.</p>
-      <form class="card reveal" id="profile-form">
-        <div class="grid2">
-          <label class="field"><span data-en="Full name">שם מלא</span><input name="name" type="text" autocomplete="name" placeholder="ישראלה ישראלי" data-en-ph="Jane Doe"></label>
-          <label class="field"><span data-en="Email">אימייל</span><input name="email" type="email" autocomplete="email" placeholder="me@gmail.com"></label>
-          <label class="field"><span data-en="Degree and school">תואר ומוסד</span><input name="degree" type="text" placeholder="B.Sc. מדעי המחשב, HIT" data-en-ph="B.Sc. Computer Science, HIT"></label>
-          <label class="field"><span data-en="Year of study">שנה בתואר</span><input name="year" type="text" placeholder="שנה ג'" data-en-ph="3rd year"></label>
-          <label class="field"><span data-en="Availability">היקף משרה אפשרי</span><input name="hours" type="text" placeholder="3 ימים בשבוע" data-en-ph="3 days a week"></label>
-          <label class="field"><span data-en="Write Hebrew texts as">כתיבה בעברית בלשון</span>
-            <select name="gender"><option value="f" data-en="Feminine">נקבה</option><option value="m" data-en="Masculine">זכר</option></select>
-          </label>
-          <label class="field"><span data-en="Fields I am interested in">תחומים שמעניינים אותי</span><input name="target" type="text" placeholder="Software Engineering, ML"></label>
-        </div>
-        <label class="field"><span data-en="Skills">כישורים</span><input name="skills" type="text" placeholder="Python, Java, React, SQL, Git"></label>
-        <label class="field"><span data-en="Projects (one per line)">פרויקטים (שורה לכל פרויקט)</span>
-          <textarea name="projects" rows="5" placeholder="שם הפרויקט: מה הוא עושה ובאילו טכנולוגיות" data-en-ph="Project name: what it does and which technologies"></textarea>
-        </label>
-        <label class="field"><span data-en="Experience and service">ניסיון ושירות</span>
-          <textarea name="experience" rows="3" placeholder="שירות צבאי או לאומי, עבודות קודמות, התנדבויות" data-en-ph="Military or national service, previous jobs, volunteering"></textarea>
-        </label>
-        <div class="grid2">
-          <label class="field"><span>LinkedIn</span><input name="linkedin" type="url" placeholder="https://linkedin.com/in/..."></label>
-          <label class="field"><span data-en="GitHub or website">GitHub או אתר</span><input name="github" type="url" placeholder="https://github.com/..."></label>
-        </div>
-        <div class="row">
-          <button class="btn primary" type="submit" data-en="💾 Save">💾 לשמור</button>
-          <button class="btn ghost" type="button" id="clear-profile" data-en="🧹 Clear">🧹 לנקות</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- FAQ -->
-    <section class="view" data-view="faq" hidden>
-      <h1 class="title reveal" data-en="💬 Questions and answers">💬 שאלות ותשובות</h1>
-      <div class="faq" id="faq-list"></div>
-    </section>
-
-    <!-- ACCESSIBILITY -->
-    <section class="view" data-view="accessibility" hidden>
-      <h1 class="title reveal" data-en="♿ Accessibility statement">♿ הצהרת נגישות</h1>
-      <div class="card prose reveal">
-        <div data-lang="he">
-          <p>Jobly נבנה כדי שכל אחד ואחת יוכלו להשתמש בו בנוחות, בהתאם לתקן הישראלי ת"י 5568 ולהנחיות WCAG 2.1 ברמה AA.</p>
-          <h2 class="h3">מה עשינו</h2>
-          <ul>
-            <li>תפריט נגישות שאפשר לגרור לכל מקום במסך: הגדלת טקסט, ניגודיות גבוהה, עצירת אנימציות, הדגשת קישורים וגופן קריא.</li>
-            <li>מצב כהה, ותמיכה בהגדרת "הפחתת תנועה" של מערכת ההפעלה.</li>
-            <li>ניווט מלא במקלדת, כולל הזזת כרטיסים בלוח המעקב עם החצים, וקישור "דילוג לתוכן".</li>
-            <li>תוויות לכל שדה, טקסט חלופי, והודעות מוקראות לקוראי מסך.</li>
-            <li>תמיכה מלאה בעברית ובאנגלית, מימין לשמאל ומשמאל לימין.</li>
-          </ul>
-          <h2 class="h3">נתקלתם בבעיה?</h2>
-          <p>נשמח לשמוע ולתקן. אפשר לפתוח פנייה ב-<a href="https://github.com/NoyaAdivi/jobly/issues/new" target="_blank" rel="noopener">GitHub</a> או לכתוב לי ב-<a href="https://www.linkedin.com/in/noya-adivi/" target="_blank" rel="noopener">LinkedIn</a>.</p>
-          <p class="hint">עודכן לאחרונה: דצמבר 2026</p>
-        </div>
-        <div data-lang="en">
-          <p>Jobly is built so everyone can use it comfortably, following the Israeli standard IS 5568 and WCAG 2.1 level AA.</p>
-          <h2 class="h3">What we did</h2>
-          <ul>
-            <li>A draggable accessibility menu: bigger text, high contrast, stop animations, highlighted links and a readable font.</li>
-            <li>Dark mode and support for the system "reduce motion" setting.</li>
-            <li>Full keyboard navigation, including moving tracker cards with the arrow keys, and a "skip to content" link.</li>
-            <li>Labels on every field, alt text and screen reader announcements.</li>
-            <li>Full Hebrew and English support, right to left and left to right.</li>
-          </ul>
-          <h2 class="h3">Found a problem?</h2>
-          <p>We would love to fix it. Open an issue on <a href="https://github.com/NoyaAdivi/jobly/issues/new" target="_blank" rel="noopener">GitHub</a> or message me on <a href="https://www.linkedin.com/in/noya-adivi/" target="_blank" rel="noopener">LinkedIn</a>.</p>
-          <p class="hint">Last updated: December 2026</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRIVACY -->
-    <section class="view" data-view="privacy" hidden>
-      <h1 class="title reveal" data-en="🔒 Privacy">🔒 פרטיות</h1>
-      <div class="card prose reveal">
-        <div data-lang="he">
-          <p>Jobly לא מחזיק שרת עם הנתונים שלך. אין הרשמה, אין עוגיות מעקב ואין פרסומות.</p>
-          <ul>
-            <li><b>המשרות והפרופיל</b> נשמרים רק בדפדפן שלך (localStorage). אפשר לגבות אותם לקובץ בכפתור "גיבוי", ולמחוק בכל רגע.</li>
-            <li><b>בניסוח עם AI</b> נשלחים לשרת רק פרטי המשרה והפרופיל שמילאת, ומשם ל-Google Gemini כדי לכתוב את הטקסט. שום דבר לא נשמר אצלנו.</li>
-            <li><b>חיפוש</b> פותח את אתרי הדרושים עצמם, ולכן חלה עליהם מדיניות הפרטיות שלהם.</li>
-          </ul>
-        </div>
-        <div data-lang="en">
-          <p>Jobly keeps no server-side database of your data. No sign up, no tracking cookies and no ads.</p>
-          <ul>
-            <li><b>Jobs and profile</b> are stored only in your browser (localStorage). Back them up with the "Backup" button and delete them any time.</li>
-            <li><b>AI writing</b> sends only the job details and the profile you filled in to our server and on to Google Gemini to write the text. Nothing is stored.</li>
-            <li><b>Search</b> opens the job sites themselves, so their own privacy policies apply.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <span data-en="Jobly · made with 💜 by Noya Adivi">Jobly · נבנה באהבה על ידי נויה אדיבי</span>
-    <nav class="foot-links" aria-label="קישורים נוספים" data-en-label="More links">
-      <a href="#/accessibility" data-en="Accessibility">הצהרת נגישות</a>
-      <a href="#/privacy" data-en="Privacy">פרטיות</a>
-      <a href="#/faq" data-en="FAQ">שאלות</a>
-      <a href="https://github.com/NoyaAdivi/jobly" target="_blank" rel="noopener">GitHub</a>
-    </nav>
-  </footer>
-
-  <!-- job dialog -->
-  <dialog id="job-dlg" aria-labelledby="dlg-title">
-    <form method="dialog" id="job-form">
-      <h2 id="dlg-title" class="h3"></h2>
-      <div class="grid2">
-        <label class="field"><span data-en="Company *">חברה *</span><input name="company" required></label>
-        <label class="field"><span data-en="Role *">תפקיד *</span><input name="role" required></label>
-        <label class="field"><span data-en="Job link">קישור למשרה</span><input name="link" type="url" placeholder="https://"></label>
-        <label class="field"><span data-en="Status">סטטוס</span><select name="status" id="dlg-status"></select></label>
-        <label class="field"><span data-en="Applied on">תאריך הגשה</span><input name="applied" type="date"></label>
-        <label class="field"><span data-en="Follow-up reminder">תזכורת לפולואפ</span><input name="follow" type="date"></label>
-        <label class="field"><span data-en="Contact">איש קשר</span><input name="contact" placeholder="שם המגייס/ת" data-en-ph="Recruiter name"></label>
-        <label class="field"><span data-en="Source">מקור</span><input name="source" placeholder="LinkedIn, חבר, כנס..." data-en-ph="LinkedIn, a friend, a meetup..."></label>
-      </div>
-      <label class="field"><span data-en="Job description">תיאור המשרה</span><textarea name="desc" rows="4"></textarea></label>
-      <label class="field"><span data-en="Notes and drafts">הערות וטיוטות</span><textarea name="notes" rows="3"></textarea></label>
-      <div class="row end">
-        <button class="btn danger" type="button" id="del-job" data-en="🗑️ Delete">🗑️ מחיקה</button>
-        <a class="btn ghost" id="open-link" target="_blank" rel="noopener" data-en="🔗 Open job">🔗 לפתוח משרה</a>
-        <button class="btn ghost" type="button" id="write-for-job" data-en="✍️ Write for this job">✍️ לנסח למשרה הזו</button>
-        <button class="btn ghost" value="cancel" formnovalidate data-en="Cancel">ביטול</button>
-        <button class="btn primary" value="save" data-en="💾 Save">💾 שמירה</button>
-      </div>
-    </form>
-  </dialog>
-
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-
-  <button id="a11y-btn" class="a11y-btn" type="button" aria-label="תפריט נגישות (אפשר לגרור)" data-en-label="Accessibility menu (draggable)" aria-expanded="false" aria-controls="a11y-panel">♿</button>
-  <div id="a11y-panel" class="a11y-panel" hidden role="group" aria-label="הגדרות נגישות" data-en-label="Accessibility settings">
-    <h2 class="h3" data-en="Accessibility">נגישות</h2>
-    <button type="button" data-a11y="bigger" data-en="➕ Bigger text">➕ הגדלת טקסט</button>
-    <button type="button" data-a11y="smaller" data-en="➖ Smaller text">➖ הקטנת טקסט</button>
-    <button type="button" data-a11y="contrast" aria-pressed="false" data-en="🌓 High contrast">🌓 ניגודיות גבוהה</button>
-    <button type="button" data-a11y="still" aria-pressed="false" data-en="⏸️ Stop animations">⏸️ עצירת אנימציות</button>
-    <button type="button" data-a11y="links" aria-pressed="false" data-en="🔗 Highlight links">🔗 הדגשת קישורים</button>
-    <button type="button" data-a11y="plain" aria-pressed="false" data-en="🔤 Readable font">🔤 גופן קריא</button>
-    <button type="button" data-a11y="reset" data-en="↩️ Reset">↩️ איפוס</button>
-    <a href="#/accessibility" class="a11y-link" data-en="Accessibility statement">להצהרת הנגישות</a>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-card">
+    <span class="grab" aria-hidden="true"></span>
+    <button class="x" data-act="close" aria-label="סגירה">✕</button>
+    <div id="sheet-body"></div>
   </div>
+</dialog>
 
-  <noscript><p class="noscript">Jobly צריך JavaScript כדי לעבוד. Jobly needs JavaScript to run.</p></noscript>
+<div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
-  <script src="assets/i18n.js"></script>
-  <script src="assets/a11y.js"></script>
-  <script src="assets/app.js"></script>
-  <script src="assets/motion.js"></script>
+<script src="core.js" defer></script>
+<script src="jobs.js" defer></script>
+<script src="app.js" defer></script>
+<script src="noya-kit.js" defer></script>
+<script src="faq.js" defer></script>
+<script src="noya-app.js" data-sw="sw.js" data-repo="https://github.com/NoyaAdivi/jobly" data-before=".site-foot" defer></script>
+<script src="fx.js" data-burst=".btn.primary, .fab" data-reveal="off" data-bar="off" defer></script>
 </body>
 </html>

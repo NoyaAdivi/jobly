@@ -1,0 +1,64 @@
+/* app.css: pieces shared by the Nestly-style sites that Nestly itself does not need.
+   Built only from the Nestly design tokens in styles.css, so light and dark mode stay in sync. */
+.progress{ height:12px; border-radius:99px; background:var(--sky-l); border:2px solid var(--line); overflow:hidden; margin-top:12px }
+.progress i{ display:block; height:100%; width:4%; border-radius:inherit; background:var(--grad-2); background-size:300% 100%; animation:flow 3s linear infinite; transition:width .3s ease }
+.pill{ display:inline-flex; align-items:center; gap:4px; padding:2px 10px; border-radius:99px; font-size:.78rem; font-weight:700; background:var(--sky-l); color:var(--navy); border:1.5px solid var(--sky-m); white-space:nowrap }
+.pill.mint{ background:var(--mint); border-color:color-mix(in srgb,var(--mint-d) 30%,transparent); color:var(--mint-d) }
+.pill.lilac{ background:var(--lilac); border-color:color-mix(in srgb,var(--lilac-d) 30%,transparent); color:var(--lilac-d) }
+.pill.blush{ background:var(--blush); border-color:color-mix(in srgb,var(--blush-d) 30%,transparent); color:var(--blush-d) }
+.row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+.grow{ flex:1; min-width:0 }
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px }
+@media (max-width:520px){ .grid2{ grid-template-columns:1fr } }
+.field small.hint{ color:var(--muted); font-size:.82rem; font-weight:400 }
+.drop{ display:grid; place-items:center; gap:6px; text-align:center; padding:26px 16px; border:2.5px dashed var(--line-2); border-radius:var(--r); background:var(--sky-l); color:var(--navy); cursor:pointer; transition:border-color .2s, background .2s, transform .3s var(--ease) }
+.drop:hover,.drop.over{ border-color:var(--sky-d); background:var(--sky-m); transform:translateY(-2px) }
+.drop .big{ font-size:2.4rem; animation:bob 3s ease-in-out infinite }
+.drop small{ color:var(--muted) }
+.kv{ display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:8px 0 }
+.kv dt{ color:var(--muted); font-size:.88rem } .kv dd{ margin:0; font-weight:600 }
+.item .i-main{ flex:1; min-width:0; display:flex; align-items:center; gap:10px; text-align:start }
+.item .i-main .t-txt{ min-width:0 }
+.item .i-main .t-txt b{ display:block; overflow:hidden; text-overflow:ellipsis }
+.i-btn{ flex:none; width:40px; height:40px; border-radius:13px; display:grid; place-items:center; background:var(--sky-l); border:2px solid var(--line); transition:transform .2s var(--ease), background .2s }
+.i-btn:hover{ transform:translateY(-2px); background:var(--sky-m) }
+.big-n{ font:700 2rem/1 var(--head); color:var(--navy) }
+.bar-h{ display:grid; gap:8px }
+.bar-h > div{ display:grid; grid-template-columns:110px 1fr auto; gap:10px; align-items:center; font-size:.9rem }
+.bar-h .b{ height:12px; border-radius:99px; background:var(--sky-l); overflow:hidden }
+.bar-h .b i{ display:block; height:100%; width:var(--w); border-radius:inherit; background:var(--grad); transition:width .8s var(--ease) }
+.quote{ border-inline-start:4px solid var(--sky); background:var(--sky-l); padding:10px 14px; border-radius:12px; margin:8px 0; font-size:.94rem }
+.src{ display:inline-flex; align-items:center; gap:4px; padding:3px 10px; margin:2px; border-radius:99px; background:var(--lilac); color:var(--lilac-d); font-weight:700; font-size:.8rem; border:1.5px solid color-mix(in srgb,var(--lilac-d) 25%,transparent); cursor:pointer }
+.src:hover{ background:var(--sky-m); color:var(--navy) }
+.msg{ display:flex; gap:10px; margin:12px 0; animation:popIn .4s var(--ease) }
+.msg .who{ flex:none; width:38px; height:38px; display:grid; place-items:center; border-radius:13px; background:var(--sky-l); border:2px solid var(--line); font-size:1.1rem }
+.msg .bub{ flex:1; min-width:0; background:var(--card); border:2px solid var(--line); border-radius:18px; padding:12px 14px; box-shadow:var(--sh-sm) }
+.msg.me .bub{ background:var(--sky-l); border-color:var(--sky-m) }
+.msg .bub p{ margin:4px 0 }
+.score{ display:grid; place-items:center; width:120px; height:120px; margin:0 auto }
+.mini-map,.map{ height:300px; border-radius:var(--r); border:2px solid var(--line); overflow:hidden; box-shadow:var(--sh-sm); z-index:0 }
+.leaflet-container{ font-family:var(--font) }
+textarea{ min-height:110px; resize:vertical; line-height:1.5 }
+select{ appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%); background-position:16px 52%,10px 52%; background-size:6px 6px; background-repeat:no-repeat; padding-inline-start:30px }
+html[dir=ltr] select{ background-position:calc(100% - 16px) 52%,calc(100% - 10px) 52% }
+input[type=url],input[type=email],input[type=password],input[type=time],input[type=tel]{ width:100%; border:2px solid var(--line); background:var(--solid); border-radius:14px; padding:12px 14px; font-size:1rem; outline:none }
+input[type=url]:focus,input[type=email]:focus,input[type=password]:focus,input[type=time]:focus,select:focus{ border-color:var(--sky-d); box-shadow:0 0 0 4px color-mix(in srgb,var(--sky) 25%,transparent) }
+.sev{ width:10px; height:10px; border-radius:50%; flex:none; display:inline-block }
+.sev.critical{ background:#e0607a } .sev.serious{ background:#e8955a } .sev.moderate{ background:#7cc4ef } .sev.minor{ background:#8fdcc0 }
+.tight .card{ margin:10px 0 }
+pre.snippet{ color:var(--ink); opacity:1; font-family:ui-monospace,Consolas,monospace; direction:ltr; text-align:left; background:var(--bg2); border:2px solid var(--line); border-radius:12px; padding:10px; overflow:auto; font-size:.8rem; white-space:pre-wrap; word-break:break-word; margin:6px 0 }
+.foot-note{ text-align:center; color:var(--muted); font-size:.82rem; margin:18px 0 0 }
+mark{ background:var(--sky-m); color:inherit; border-radius:5px; padding:0 2px }
+
+/* ---------- Jobly ---------- */
+.sites{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px }
+@media (max-width:520px){ .sites{ grid-template-columns:repeat(2,1fr) } }
+.site{ display:flex; flex-direction:column; align-items:center; gap:2px; padding:14px 8px; border-radius:18px; border:2px solid var(--line); background:var(--solid); color:var(--navy); text-decoration:none; text-align:center; box-shadow:var(--sh-sm); transition:transform .3s var(--ease), border-color .2s }
+.site:hover{ transform:translateY(-4px) rotate(-1deg); border-color:var(--sky) } .site span{ font-size:1.5rem } .site small{ color:var(--muted) }
+.funnel{ display:grid; gap:6px; margin:12px 0 }
+.funnel div{ display:grid; grid-template-columns:28px 1fr 30px; align-items:center; gap:8px; font-weight:700 }
+.funnel i{ display:block; height:14px; width:var(--w); border-radius:99px; background:var(--grad); animation:grow .9s var(--ease) both }
+.funnel b{ color:var(--navy-2); font-family:var(--head) }
+.tips{ margin:0; padding-inline-start:20px; display:grid; gap:6px; color:var(--ink) }
+.st-pick input{ position:absolute; opacity:0 } .st-pick span{ display:inline-block; padding:8px 12px; border-radius:99px; border:2px solid var(--line); background:var(--card); font-weight:600; font-size:.88rem; cursor:pointer; transition:all .2s var(--ease) }
+.st-pick input:checked + span{ background:var(--grad); border-color:transparent; color:var(--navy) } .st-pick input:focus-visible + span{ outline:3px solid var(--sky-d); outline-offset:2px }

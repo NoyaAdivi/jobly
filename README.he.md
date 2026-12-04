@@ -1,199 +1,199 @@
 <div dir="rtl">
 
 <p align="center">
-  <a href="https://jobly-noya.vercel.app"><img src="docs/readme/banner-he.svg" width="100%" alt="Jobly: מחפשים, מגישים ועוקבים אחרי משרות סטודנט, עם מכתבי פנייה בבינה מלאכותית"></a>
+  <a href="https://noyaadivi.github.io/jobly/"><img src="docs/readme/banner-he.svg" width="100%" alt="Jobly: מוצאים משרת סטודנט, עוקבים וכותבים"></a>
 </p>
 
 <p align="center"><a href="README.md"><img src="docs/readme/lang-en.svg" height="44" alt="Read in English"></a></p>
 
 <p align="center">
-  <a href="https://jobly-noya.vercel.app"><img src="https://img.shields.io/badge/לאתר_החי-FBD5E0?style=for-the-badge&logo=vercel&logoColor=A03A5C" alt="לאתר החי"></a>
-  <a href="#run-and-deploy"><img src="https://img.shields.io/badge/התחלה_מהירה-FFD5C9?style=for-the-badge&logo=rocket&logoColor=A8483A" alt="התחלה מהירה"></a>
-  <a href="https://github.com/NoyaAdivi/jobly/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/הורדת_ZIP-D9F3E7?style=for-the-badge&logo=github&logoColor=1F7350" alt="הורדת ZIP"></a>
-  <a href="#how-it-works"><img src="https://img.shields.io/badge/איך_זה_עובד-DAD5FF?style=for-the-badge&logo=databricks&logoColor=5548C8" alt="איך זה עובד"></a>
+  <a href="https://noyaadivi.github.io/jobly/"><img src="https://img.shields.io/badge/%D7%9C%D7%90%D7%AA%D7%A8_%D7%94%D7%97%D7%99-D4EBFB?style=for-the-badge&logo=googlechrome&logoColor=1B2D5C" alt="לאתר החי"></a>
+  <a href="#how"><img src="https://img.shields.io/badge/%D7%90%D7%99%D7%9A_%D7%96%D7%94_%D7%A2%D7%95%D7%91%D7%93-DCF5EC?style=for-the-badge&logo=githubpages&logoColor=22745A" alt="איך זה עובד"></a>
+  <a href="#run-locally"><img src="https://img.shields.io/badge/%D7%9C%D7%94%D7%A8%D7%99%D7%A5_%D7%91%D7%A2%D7%A6%D7%9E%D7%9A-EFEBFD?style=for-the-badge&logo=rocket&logoColor=5A4FC0" alt="להריץ בעצמך"></a>
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/NoyaAdivi/jobly?color=DAD5FF&labelColor=5548C8" alt="License"></a>
-  <a href="https://github.com/NoyaAdivi/jobly/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/NoyaAdivi/jobly/tests.yml?branch=main&label=tests&labelColor=1F7350" alt="Tests"></a>
-  <a href="https://github.com/NoyaAdivi/jobly/commits/main"><img src="https://img.shields.io/github/last-commit/NoyaAdivi/jobly?color=FFD5C9&labelColor=A8483A" alt="Last commit"></a>
-  <a href="https://github.com/NoyaAdivi/jobly"><img src="https://img.shields.io/github/languages/top/NoyaAdivi/jobly?color=D9F3E7&labelColor=1F7350" alt="Top language"></a>
-  <a href="#tech-stack"><img src="https://img.shields.io/badge/cost-%240-FBD5E0?labelColor=A03A5C" alt="Cost: 0"></a>
+  <a href="https://github.com/NoyaAdivi/jobly/deployments"><img src="https://img.shields.io/badge/GitHub_Pages-live-DCF5EC?labelColor=22745A&logo=githubpages&logoColor=white" alt="GitHub Pages"></a>
+  <a href="https://github.com/NoyaAdivi/jobly/commits/main"><img src="https://img.shields.io/github/last-commit/NoyaAdivi/jobly?color=D4EBFB&labelColor=1B2D5C" alt="עדכון אחרון"></a>
+  <a href="https://github.com/NoyaAdivi/jobly/search?l=javascript"><img src="https://img.shields.io/github/languages/top/NoyaAdivi/jobly?color=EFEBFD&labelColor=5A4FC0" alt="שפה עיקרית"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-FDE8EC?labelColor=B2465E" alt="MIT"></a>
 </p>
 
-<h3 align="center">למצוא משרת סטודנט, להגיש בלי כאב ראש, ולא לאבד אף מגייס בדרך.</h3>
+<h3 align="center">מוצאים משרת סטודנט, עוקבים וכותבים 💼</h3>
 
 <p align="center">
-  Jobly פותח חיפוש מוכן ב-10 אתרי דרושים בלחיצה אחת, שומר כל הגשה על לוח צבעוני<br>
-  עם תזכורות לפולואפ, ומנסח <b>מכתבי פנייה והודעות למגייסים שנשמעים בדיוק כמוך</b>.<br>
-  בלי הרשמה, בלי פרסומות, והנתונים לא יוצאים מהדפדפן שלך.
+  Jobly מרכז את <b>כל חיפוש העבודה של סטודנט</b> במקום אחד.<br>חיפוש מוכן <b>בכל אתרי הדרושים הגדולים</b>, מעקב אחרי כל הגשה עם תאריך לצעד הבא,<br>ו<b>מכתבים מקצועיים</b> בלחיצה, עם או בלי AI.
 </p>
 
-<table align="center">
+<table align="center" dir="rtl">
   <tr>
-    <td align="center" width="25%"><a href="#highlights"><b>🔎 10 אתרים</b></a><br><sub>LinkedIn, Indeed, Comeet ועוד</sub></td>
-    <td align="center" width="25%"><a href="#highlights"><b>✍️ 5 סוגי טקסט</b></a><br><sub>בעברית או באנגלית</sub></td>
-    <td align="center" width="25%"><a href="#tech-stack"><b>💸 0 ₪</b></a><br><sub>Gemini חינמי ו-Vercel Hobby</sub></td>
-    <td align="center" width="25%"><a href="#privacy"><b>🔒 100%</b></a><br><sub>נשמר רק בדפדפן שלך</sub></td>
+    <td align="center" width="25%"><a href="jobs.js"><b>🔎 6 אתרי דרושים</b></a><br><sub>חיפוש מוכן בלחיצה</sub></td>
+    <td align="center" width="25%"><a href="app.js"><b>📌 מעקב הגשות</b></a><br><sub>מהשמירה ועד ההצעה</sub></td>
+    <td align="center" width="25%"><a href="app.js"><b>✍️ כתיבה מקצועית</b></a><br><sub>תבניות או Gemini</sub></td>
+    <td align="center" width="25%"><a href="sw.js"><b>📲 אפליקציה להתקנה</b></a><br><sub>עובדת גם בלי אינטרנט</sub></td>
   </tr>
 </table>
 
-<a name="highlights"></a>
-<p align="center"><a href="#see-it-in-action"><img src="docs/readme/highlights-he.svg" width="100%" alt="מה יש ב-Jobly"></a></p>
+<p align="center">
+  <a href="https://noyaadivi.github.io/jobly/"><img src="docs/social/jobly-github-he.png" width="100%" alt="Jobly: מוצאים משרת סטודנט, עוקבים וכותבים"></a>
+</p>
+
+<p align="center">
+  <a href="https://noyaadivi.github.io/jobly/"><img src="docs/social/screenshot.png" width="100%" alt="המסכים של Jobly, במצב בהיר וכהה"></a>
+</p>
+
+<a name="what"></a>
+<p align="center"><a href="#how"><img src="docs/readme/what-he.svg" width="100%" alt="מה זה Jobly"></a></p>
 
 <table dir="rtl">
   <tr valign="top">
-    <td valign="top" width="33%">
-      <p><b>🔎 חיפוש מרוכז</b></p>
+    <td valign="top" width="33%" dir="rtl">
+      <p><b>🔎 חיפוש בכל האתרים</b></p>
       <ul>
-        <li><b>10 מקורות:</b> משרות ופוסטים בלינקדין, Indeed, Google Jobs, Comeet, Greenhouse, Lever, AllJobs, Drushim, JobMaster, GotFriends</li>
-        <li><b>סינון</b> לפי תפקיד, עיר ותאריך פרסום</li>
-        <li><b>🚀 פתיחת הכל</b> בלחיצה, או כל אתר בנפרד</li>
-        <li><b>הצעות מהירות</b> לתפקידי סטודנט נפוצים</li>
+        <li><a href="jobs.js"><b>LinkedIn, Google Jobs, AllJobs, Drushim, JobMaster, Glassdoor</b></a></li>
+        <li><b>8 תחומים</b>: פיתוח, QA, דאטה, DevOps ועוד</li>
+        <li>סינון לפי <b>עיר</b></li>
+        <li>שמירה מהירה של משרה שמצאת</li>
       </ul>
     </td>
-    <td valign="top" width="33%">
-      <p><b>📋 מעקב הגשות</b></p>
+    <td valign="top" width="33%" dir="rtl">
+      <p><b>📌 מעקב הגשות</b></p>
       <ul>
-        <li><b>לוח:</b> שמורות, הגשתי, ראיון, הצעה, לא הפעם</li>
-        <li><b>גרירה</b> או <b>⌨️ חצים במקלדת</b></li>
-        <li><b>🔔 תזכורת לפולואפ</b> שבוע אחרי ההגשה</li>
-        <li><b>חיפוש, גיבוי ושחזור</b> כקובץ JSON, ו-🎉 קונפטי על הצעה</li>
+        <li><a href="app.js"><b>שמורה, הוגשה, ראיון, הצעה</b></a> ולא התקדם</li>
+        <li><b>צעד הבא</b> עם תאריך ומספר על הלשונית</li>
+        <li>משפך שמראה כמה הגיעו לכל שלב</li>
+        <li>קונפטי על ראיון ועל הצעה 🎉</li>
       </ul>
     </td>
-    <td valign="top" width="33%">
-      <p><b>✍️ ניסוח חכם</b></p>
+    <td valign="top" width="33%" dir="rtl">
+      <p><b>✍️ כתיבה בלחיצה</b></p>
       <ul>
-        <li><b>💌 מכתב פנייה, 💬 הודעה למגייס/ת, ❓ תשובה לשאלה, 🔔 פולואפ, 🌷 תודה</b></li>
-        <li><b>מותאם</b> לתיאור המשרה ולפרופיל שלך</li>
-        <li><b>4 טונים</b>, עברית או אנגלית, בלשון נקבה או זכר</li>
-        <li><b>טיוטה מתבנית</b> כשה-AI לא זמין</li>
+        <li><a href="app.js"><b>מכתב מקדים, מעקב, תודה, הודעה למגייס, קצת עליי</b></a></li>
+        <li>הפרטים שלך נכנסים לבד מהפרופיל</li>
+        <li>עריכה, העתקה, <b>פתיחה במייל</b> ושמירה בהגשה</li>
+      </ul>
+    </td>
+  </tr>
+  <tr valign="top">
+    <td valign="top" width="33%" dir="rtl">
+      <p><b>🤖 AI לא חובה</b></p>
+      <ul>
+        <li>עם מפתח <a href="app.js"><b>Gemini</b></a> חינמי כל טקסט נכתב מחדש</li>
+        <li>בלי מפתח: תבניות מקצועיות בעברית ובאנגלית</li>
+        <li>המפתח נשמר רק בדפדפן</li>
+      </ul>
+    </td>
+    <td valign="top" width="33%" dir="rtl">
+      <p><b>💾 הנתונים שלך</b></p>
+      <ul>
+        <li>הכל ב־<a href="app.js"><b>localStorage</b></a>, בלי חשבון</li>
+        <li>ייצוא ל־<b>CSV</b> שנפתח באקסל</li>
+        <li>אחוז ההגשות שהגיעו לראיון בדף הבית</li>
+      </ul>
+    </td>
+    <td valign="top" width="33%" dir="rtl">
+      <p><b>♿ נגיש ופסטלי</b></p>
+      <ul>
+        <li><a href="noya-kit.js"><b>כפתור נגישות שאפשר להזיז</b></a></li>
+        <li><b>מצב כהה</b>, עברית ואנגלית</li>
+        <li>עיצוב <a href="styles.css"><b>Nestly</b></a></li>
+        <li><a href="faq.js"><b>שאלות נפוצות עם חיפוש</b></a></li>
       </ul>
     </td>
   </tr>
 </table>
 
-<a name="see-it-in-action"></a>
-<p align="center"><a href="#how-it-works"><img src="docs/readme/screens-he.svg" width="100%" alt="תראו את זה בפעולה"></a></p>
-
-<p align="center">
-  <a href="https://jobly-noya.vercel.app"><img src="docs/images/jobly-screens-he.jpg" width="100%" alt="לוח המעקב במצב כהה לצד ניסוח חכם במצב בהיר"></a>
-</p>
-
-<p align="center">
-  <b>🔎 חיפוש</b> · <b>📋 מעקב</b> · <b>✍️ ניסוח</b> · <b>👩‍💻 פרופיל</b> · <b>🌙 מצב כהה</b> · <b>🌐 עברית ואנגלית</b> · <b>♿ תפריט נגישות</b> · <b>📲 אפליקציה להתקנה</b>
-</p>
-
-<a name="how-it-works"></a>
+<a name="how"></a>
 <p align="center"><a href="#tech-stack"><img src="docs/readme/how-he.svg" width="100%" alt="איך זה עובד"></a></p>
 
+</div>
+
 ```mermaid
-flowchart LR
-  P([👩‍💻 הפרופיל שלך]) --> W
-  S([🔎 חיפוש ב-10 אתרים]) --> T[📋 מעקב<br/>localStorage]
-  T --> W[✍️ טופס ניסוח]
-  W -->|משרה + פרופיל| A[api/draft.js<br/>Vercel Function]
-  A -->|המפתח נשאר בשרת| G[Google Gemini]
-  G --> O([💌 הטקסט שלך])
-  A -.->|AI לא זמין| F([📝 טיוטה מתבנית])
-  style P fill:#E8E4FF,stroke:#6F60F0,color:#2C2668
-  style S fill:#E8E4FF,stroke:#6F60F0,color:#2C2668
-  style T fill:#FFE6DE,stroke:#E36E57,color:#2C2668
-  style W fill:#FFE6DE,stroke:#E36E57,color:#2C2668
-  style A fill:#FFF1C9,stroke:#B98A1E,color:#5C4410
-  style G fill:#DAD5FF,stroke:#5548C8,color:#2C2668
-  style O fill:#D9F3E7,stroke:#1F7350,color:#1F4D38
-  style F fill:#FBD5E0,stroke:#A03A5C,color:#5C1F33
+flowchart RL
+  N0(["🔎 חיפוש"])
+  N1(["🔖 שמירה"])
+  N2(["✍️ מכתב"])
+  N3(["📨 הגשה"])
+  N4(["🎤 ראיון"])
+  N5(["🎉 הצעה"])
+  N0 --> N1
+  N1 --> N2
+  N2 --> N3
+  N3 --> N4
+  N4 --> N5
+  style N0 fill:#D4EBFB,stroke:#3A8FD0,color:#1B2D5C
+  style N1 fill:#EFEBFD,stroke:#6F63D0,color:#1B2D5C
+  style N2 fill:#DCF5EC,stroke:#2F8F6F,color:#1B2D5C
+  style N3 fill:#D4EBFB,stroke:#3A8FD0,color:#1B2D5C
+  style N4 fill:#EFEBFD,stroke:#6F63D0,color:#1B2D5C
+  style N5 fill:#DCF5EC,stroke:#2F8F6F,color:#1B2D5C
 ```
 
-<p align="center"><sub>מפתח ה-Gemini נשמר רק במשתנה סביבה ב-Vercel. ההנחיה אומרת למודל להשתמש רק בעובדות מהפרופיל, והתשובה מנוקה לפני שהיא מגיעה אלייך.</sub></p>
+<div dir="rtl">
+
+<p align="center"><sub>כל משרה עוברת את אותה דרך, ו־Jobly מזכיר מה הצעד הבא בכל שלב. הלוגיקה: <a href="app.js">app.js</a> · אתרי החיפוש: <a href="jobs.js">jobs.js</a></sub></p>
 
 <a name="tech-stack"></a>
-<p align="center"><a href="#run-and-deploy"><img src="docs/readme/stack-he.svg" width="100%" alt="טכנולוגיות"></a></p>
+<p align="center"><a href="#run-locally"><img src="docs/readme/stack-he.svg" width="100%" alt="טכנולוגיות"></a></p>
 
-<p align="center"><b>צד לקוח</b><br>
-<a href="https://developer.mozilla.org/docs/Web/JavaScript"><img src="https://img.shields.io/badge/JavaScript-DAD5FF?style=for-the-badge&logo=javascript&logoColor=5548C8" alt="JavaScript"></a>
-<a href="https://developer.mozilla.org/docs/Web/HTML"><img src="https://img.shields.io/badge/HTML5-DAD5FF?style=for-the-badge&logo=html5&logoColor=5548C8" alt="HTML5"></a>
-<a href="https://developer.mozilla.org/docs/Web/CSS"><img src="https://img.shields.io/badge/CSS_animations-DAD5FF?style=for-the-badge&logo=css&logoColor=5548C8" alt="CSS animations"></a>
-<a href="https://developer.mozilla.org/docs/Web/Progressive_web_apps"><img src="https://img.shields.io/badge/PWA-DAD5FF?style=for-the-badge&logo=pwa&logoColor=5548C8" alt="PWA"></a>
+<p align="center">
+<a href="https://noyaadivi.github.io/jobly/"><img src="https://img.shields.io/badge/HTML5-D4EBFB?style=for-the-badge&logo=html5&logoColor=1B2D5C" alt="HTML5"></a>
+<a href="https://noyaadivi.github.io/jobly/"><img src="https://img.shields.io/badge/CSS3-D4EBFB?style=for-the-badge&logo=css&logoColor=1B2D5C" alt="CSS3"></a>
+<a href="https://noyaadivi.github.io/jobly/"><img src="https://img.shields.io/badge/Vanilla_JS-D4EBFB?style=for-the-badge&logo=javascript&logoColor=1B2D5C" alt="Vanilla JS"></a>
+<a href="https://noyaadivi.github.io/jobly/"><img src="https://img.shields.io/badge/Gemini_API-DCF5EC?style=for-the-badge&logo=googlegemini&logoColor=22745A" alt="Gemini API"></a>
+<a href="https://noyaadivi.github.io/jobly/"><img src="https://img.shields.io/badge/localStorage-DCF5EC?style=for-the-badge&logo=googlechrome&logoColor=22745A" alt="localStorage"></a>
+<a href="https://noyaadivi.github.io/jobly/"><img src="https://img.shields.io/badge/PWA-EFEBFD?style=for-the-badge&logo=pwa&logoColor=5A4FC0" alt="PWA"></a>
+<a href="https://noyaadivi.github.io/jobly/"><img src="https://img.shields.io/badge/GitHub_Pages-FDE8EC?style=for-the-badge&logo=githubpages&logoColor=B2465E" alt="GitHub Pages"></a>
 </p>
 
-<p align="center"><b>בינה מלאכותית ושרת</b><br>
-<a href="https://ai.google.dev/gemini-api"><img src="https://img.shields.io/badge/Google_Gemini-FBD5E0?style=for-the-badge&logo=googlegemini&logoColor=A03A5C" alt="Google Gemini"></a>
-<a href="https://vercel.com/docs/functions"><img src="https://img.shields.io/badge/Vercel_Functions-FBD5E0?style=for-the-badge&logo=vercel&logoColor=A03A5C" alt="Vercel Functions"></a>
-<a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-FBD5E0?style=for-the-badge&logo=nodedotjs&logoColor=A03A5C" alt="Node.js"></a>
-</p>
+<a name="run-locally"></a>
+<p align="center"><a href="#contact"><img src="docs/readme/run-he.svg" width="100%" alt="להריץ בעצמך"></a></p>
 
-<p align="center"><b>איכות</b><br>
-<a href="https://nodejs.org/api/test.html"><img src="https://img.shields.io/badge/node:test-D9F3E7?style=for-the-badge&logo=nodedotjs&logoColor=1F7350" alt="node:test"></a>
-<a href="https://github.com/NoyaAdivi/jobly/actions"><img src="https://img.shields.io/badge/GitHub_Actions-D9F3E7?style=for-the-badge&logo=githubactions&logoColor=1F7350" alt="GitHub Actions"></a>
-<a href="https://www.w3.org/WAI/standards-guidelines/wcag/"><img src="https://img.shields.io/badge/WCAG_2.1_AA-D9F3E7?style=for-the-badge&logo=accessibleicon&logoColor=1F7350" alt="WCAG 2.1 AA"></a>
-</p>
+1. מורידים את הקוד: לוחצים למעלה על **Code** ואז **Download ZIP**, או `git clone https://github.com/NoyaAdivi/jobly.git`
+2. בתיקייה מריצים שרת סטטי כלשהו, למשל `npx serve .` או `python -m http.server`
+3. פותחים בדפדפן את הכתובת שמופיעה, וזהו. אין שלב בנייה ואין תלויות.
 
-<a name="run-and-deploy"></a>
-<p align="center"><a href="#contact"><img src="docs/readme/run-he.svg" width="100%" alt="הרצה והעלאה"></a></p>
+</div>
 
-1. לעשות Fork לריפו ולייבא אותו ב-[Vercel](https://vercel.com/new).
-2. להוציא מפתח API חינמי ב-[Google AI Studio](https://aistudio.google.com/apikey).
-3. ב-Vercel להוסיף משתנה סביבה בשם `GEMINI_API_KEY` ולעשות Deploy.
-
-> [!TIP]
-> רוצים מודל אחר? להגדיר `GEMINI_MODEL` (ברירת מחדל: `gemini-flash-latest`). הכל ב-[`api/draft.js`](api/draft.js).
-
-> [!NOTE]
-> אפשר גם לפתוח את `index.html` ישירות מהמחשב: החיפוש, המעקב והפרופיל עובדים במלואם, והניסוח עובר לתבניות.
-
-<details>
-<summary><b>🧪 בדיקות</b></summary>
-
-```bash
-npm test
-```
-משתמש במריץ הבדיקות המובנה של Node, בלי להתקין כלום. הבדיקות מוודאות שכל כפתור וקישור מובילים למקום אמיתי, שה-API מטפל בשגיאות, ו-Gemini מוחלף במודל מזויף כך ששום דבר לא נשלח.
-</details>
-
-<details>
+<details dir="rtl">
 <summary><b>📂 מבנה הפרויקט</b></summary>
 
 ```
-├── index.html            עמוד יחיד: מסכים, חלונות, תפריט נגישות
-├── assets/
-│   ├── app.js            ניתוב, קישורי חיפוש, לוח מעקב, ניסוח, פרופיל
-│   ├── i18n.js           מעבר בין עברית לאנגלית
-│   ├── a11y.js           תפריט נגישות נגרר ומצב כהה
-│   ├── motion.js         אדוות, הטיה, קונפטי, סימון ניווט, מעבר למצב כהה
-│   ├── style.css         מערכת עיצוב פסטלית, בהיר וכהה
-│   └── icons/            אייקונים ו-favicon
-├── api/draft.js          Vercel Function שמדברת עם Gemini
-├── sw.js                 Service worker, עובד גם בלי אינטרנט
-├── manifest.webmanifest  הגדרות האפליקציה להתקנה
-├── vercel.json           כותרות אבטחה
-├── tests/                בדיקות node:test (רצות ב-CI)
-└── docs/                 התמונות של ה-README
+jobly/
+├── index.html            מעטפת האתר
+├── app.js                בית, חיפוש, מעקב, כתיבה
+├── jobs.js               תחומים ואתרי דרושים
+├── styles.css            עיצוב Nestly, אנימציות, מצב כהה
+├── app.css               רכיבים של האתר הזה
+├── core.js               ניווט, חלונות, שפה, הודעות
+├── noya-kit.js           כפתור נגישות שאפשר להזיז + מצב כהה
+├── noya-app.js           שאלות נפוצות, התקנה כאפליקציה
+├── fx.js                 אדוות, נצנצים, תנועה
+├── faq.js                השאלות והתשובות
+├── sw.js                 Service Worker לעבודה אופליין
+├── manifest.webmanifest  הגדרות התקנה
+├── logo.svg              לוגו מונפש
+└── docs/                 גרפיקה ל־README
 ```
+
 </details>
 
-<a name="privacy"></a>
-<details>
-<summary><b>🔒 פרטיות</b></summary>
-<br>
-המשרות והפרופיל נשמרים רק בדפדפן (localStorage). כשמבקשים ניסוח, נשלחים לשרת רק פרטי המשרה והפרופיל שמילאת, ומשם ל-Google Gemini, ושום דבר לא נשמר. בלי חשבונות ובלי עוגיות מעקב.
+<details dir="rtl">
+<summary><b>🙏 קרדיטים</b></summary>
+
+Gemini API של Google, לא חובה · גופנים [Rubik](https://fonts.google.com/specimen/Rubik) ו־[Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL OFL) · העיצוב מבוסס על [Nestly](https://github.com/NoyaAdivi/nestly)
 </details>
 
-<details>
-<summary><b>♿ נגישות</b></summary>
-<br>
-תפריט נגישות שאפשר לגרור (הגדלת טקסט, ניגודיות גבוהה, עצירת אנימציות, הדגשת קישורים, גופן קריא), מצב כהה, ניווט מלא במקלדת, תוויות לקוראי מסך והצהרת נגישות בתוך האתר, לפי ת"י 5568 ו-WCAG 2.1 AA.
-</details>
+<div dir="rtl">
 
 <a name="contact"></a>
-<p align="center"><a href="https://www.linkedin.com/in/noya-adivi/"><img src="docs/readme/footer-he.svg" width="100%" alt="נוצר על ידי נויה אדיבי"></a></p>
+<p align="center"><a href="https://www.linkedin.com/in/noya-adivi/"><img src="docs/readme/footer-he.svg" width="100%" alt="נבנה על ידי נויה אדיבי"></a></p>
 
 <p align="center">
-  <a href="https://github.com/NoyaAdivi/jobly"><img src="https://img.shields.io/badge/כוכב_ל--Jobly-FFD5C9?style=for-the-badge&logo=github&logoColor=A8483A" alt="כוכב ל-Jobly"></a>
-  <a href="https://www.linkedin.com/in/noya-adivi/"><img src="https://img.shields.io/badge/LinkedIn-DAD5FF?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzU1NDhDOCIgZD0iTTIwLjQ1IDIwLjQ1aC0zLjU2di01LjU3YzAtMS4zMy0uMDMtMy4wNC0xLjg1LTMuMDQtMS44NiAwLTIuMTQgMS40NS0yLjE0IDIuOTR2NS42N0g5LjM1VjloMy40MXYxLjU2aC4wNWMuNDgtLjkgMS42NC0xLjg1IDMuMzctMS44NSAzLjYgMCA0LjI3IDIuMzcgNC4yNyA1LjQ2djYuMjh6TTUuMzQgNy40M2EyLjA2IDIuMDYgMCAxIDEgMC00LjEzIDIuMDYgMi4wNiAwIDAgMSAwIDQuMTN6TTcuMTIgMjAuNDVIMy41NlY5aDMuNTZ2MTEuNDV6TTIyLjIyIDBIMS43N0MuNzkgMCAwIC43NyAwIDEuNzN2MjAuNTRDMCAyMy4yMy43OSAyNCAxLjc3IDI0aDIwLjQ1Yy45OCAwIDEuNzgtLjc3IDEuNzgtMS43M1YxLjczQzI0IC43NyAyMy4yIDAgMjIuMjIgMHoiLz48L3N2Zz4=" alt="LinkedIn"></a>
-  <a href="https://noyaadivi.github.io/noya-website"><img src="https://img.shields.io/badge/תיק_עבודות-D9F3E7?style=for-the-badge&logo=githubpages&logoColor=1F7350" alt="תיק עבודות"></a>
-  <a href="https://github.com/NoyaAdivi"><img src="https://img.shields.io/badge/עוד_פרויקטים-FBD5E0?style=for-the-badge&logo=github&logoColor=A03A5C" alt="עוד פרויקטים"></a>
+  <a href="https://noyaadivi.github.io/jobly/"><img src="https://img.shields.io/badge/%D7%9C%D7%A4%D7%AA%D7%95%D7%97_%D7%90%D7%AA_Jobly-D4EBFB?style=for-the-badge&logo=googlechrome&logoColor=1B2D5C" alt="לפתוח את Jobly"></a>
+  <a href="https://www.linkedin.com/in/noya-adivi/"><img src="https://img.shields.io/badge/%D7%9C%D7%99%D7%A0%D7%A7%D7%93%D7%90%D7%99%D7%9F-EFEBFD?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzVBNEZDMCIgZD0iTTIwLjQ1IDIwLjQ1aC0zLjU2di01LjU3YzAtMS4zMy0uMDMtMy4wNC0xLjg1LTMuMDQtMS44NiAwLTIuMTQgMS40NS0yLjE0IDIuOTR2NS42N0g5LjM1VjloMy40MXYxLjU2aC4wNWMuNDgtLjkgMS42NC0xLjg1IDMuMzctMS44NSAzLjYgMCA0LjI3IDIuMzcgNC4yNyA1LjQ2djYuMjh6TTUuMzQgNy40M2EyLjA2IDIuMDYgMCAxIDEgMC00LjEzIDIuMDYgMi4wNiAwIDAgMSAwIDQuMTN6TTcuMTIgMjAuNDVIMy41NlY5aDMuNTZ2MTEuNDV6TTIyLjIyIDBIMS43N0MuNzkgMCAwIC43NyAwIDEuNzN2MjAuNTRDMCAyMy4yMy43OSAyNCAxLjc3IDI0aDIwLjQ1Yy45OCAwIDEuNzgtLjc3IDEuNzgtMS43M1YxLjczQzI0IC43NyAyMy4yIDAgMjIuMjIgMHoiLz48L3N2Zz4=" alt="לינקדאין"></a>
+  <a href="https://noyaadivi.github.io/noya-website"><img src="https://img.shields.io/badge/%D7%A4%D7%95%D7%A8%D7%98%D7%A4%D7%95%D7%9C%D7%99%D7%95-DCF5EC?style=for-the-badge&logo=githubpages&logoColor=22745A" alt="פורטפוליו"></a>
+  <a href="https://github.com/NoyaAdivi"><img src="https://img.shields.io/badge/%D7%A2%D7%95%D7%93_%D7%A4%D7%A8%D7%95%D7%99%D7%A7%D7%98%D7%99%D7%9D-FDE8EC?style=for-the-badge&logo=github&logoColor=B2465E" alt="עוד פרויקטים"></a>
 </p>
 
 </div>
