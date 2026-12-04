@@ -155,6 +155,7 @@
     sheet(() => `<h2 id="sheet-title">💡 ${L(`איך ${A.name} עובד?`, `How does ${A.name} work?`)}</h2>
       <div class="help">${A.help.map(([e, ht, hd, et, ed]) => `<div><span class="e" aria-hidden="true">${e}</span><p><b>${L(ht, et)}</b><br><small class="muted">${L(hd, ed)}</small></p></div>`).join('')}
       <div><span class="e" aria-hidden="true">♿</span><p><b>${L('נגישות ומצב כהה', 'Accessibility and dark mode')}</b><br><small class="muted">${L('כפתור הירח מחליף מצב תצוגה. את כפתור הנגישות העגול אפשר לגרור לכל מקום.', 'The moon button switches the theme. You can drag the round accessibility button anywhere.')}</small></p></div></div>
+      <div class="kbd-tip"><span class="e" aria-hidden="true">⌨️</span><p><b>${L('קיצורי מקלדת', 'Keyboard shortcuts')}</b><br><small class="muted">${L('המספרים 1 עד ' + $$('#tabbar [data-go]').length + ' עוברים בין הלשוניות, / קופץ לשדה הכתיבה, ? פותח את המדריך הזה.', 'Keys 1 to ' + $$('#tabbar [data-go]').length + ' switch tabs, / jumps to the text field, ? opens this guide.')}</small></p></div>
       <div class="actions" style="margin-top:16px"><button type="button" class="btn primary" data-act="close">${L('יאללה, הבנתי', 'Got it')}</button><button type="button" class="btn soft" data-act="to-faq">❓ ${L('לשאלות נפוצות', 'To the FAQ')}</button></div>`);
   }
 
@@ -293,6 +294,16 @@
     const a = e.target.closest('[data-act]'); if (!a) return;
     const k = a.dataset.act, fn = ACTS[k] || (A.acts && A.acts[k]);
     if (fn) fn(a, e, a.dataset.id);
+  });
+  /* keyboard shortcuts: 1-9 switch tabs, / jumps to the first field, ? opens the guide */
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+    const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (document.querySelector('dialog[open]')) return;
+    const tabs = $$('#tabbar [data-go]');
+    if (/^[1-9]$/.test(e.key) && tabs[+e.key - 1]) { e.preventDefault(); go(tabs[+e.key - 1].dataset.go); return; }
+    if (e.key === '/') { const f = $$('main input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]), main textarea').find(x => x.offsetParent); if (f) { e.preventDefault(); f.focus(); f.select && f.select(); } return; }
+    if (e.key === '?') { e.preventDefault(); helpSheet(); }
   });
   document.addEventListener('submit', e => { const f = e.target.closest('form[data-form]'); if (!f) return; e.preventDefault(); A.forms && A.forms[f.dataset.form] && A.forms[f.dataset.form](f, new FormData(f)); });
 

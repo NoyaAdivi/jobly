@@ -355,6 +355,9 @@ dialog.closing .sheet-card{ animation:down .22s ease forwards } dialog.closing::
 @media (min-width:700px){ dialog{ margin:auto } .sheet-card{ border-radius:28px; border-bottom:2px solid var(--line) } .grab{ display:none } }
 .help{ display:grid; gap:10px }
 .help > div{ display:flex; gap:12px; align-items:flex-start; padding:12px; border-radius:18px; background:var(--bg2) }
+.kbd-tip{ display:flex; gap:12px; align-items:flex-start; padding:12px; border-radius:18px; background:var(--bg2); margin-top:10px }
+.kbd-tip .e{ font-size:1.4rem }
+@media (hover:none){ .kbd-tip{ display:none } }
 .help .e{ font-size:1.4rem; width:44px; height:44px; flex:none; display:grid; place-items:center; border-radius:14px; background:var(--card); border:2px solid var(--line) }
 .help p{ margin:0 }
 
