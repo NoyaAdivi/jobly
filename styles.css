@@ -822,3 +822,13 @@ html[data-theme="dark"] .lang-btn b{ color:#eaf2ff }
   .toasts{ bottom:auto!important; top:calc(76px + env(safe-area-inset-top)); z-index:2147483001 }
   @keyframes toastIn{ from{ opacity:0; transform:translateY(-14px) scale(.96) } }
 }
+
+/* ===== wide screens: spread the content instead of a narrow column ===== */
+@media (min-width:1280px){
+  main,.site-foot{ max-width:min(1360px,92vw)!important }
+  .topbar{ padding-inline:max(16px,calc(50% - 680px))!important }
+}
+@media (min-width:1700px){
+  main,.site-foot{ max-width:min(1520px,90vw)!important }
+  .topbar{ padding-inline:max(16px,calc(50% - 760px))!important }
+}
