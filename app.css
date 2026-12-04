@@ -66,25 +66,28 @@ mark{ background:var(--sky-m); color:inherit; border-radius:5px; padding:0 2px }
 /* =========================================================
    Jobly · its own look (palette, type, shapes, motion)
    ========================================================= */
-:root{ --navy:#13322b; --navy-2:#1d6852; --sky:#56cba1; --sky-d:#0f7857; --sky-m:#d4f4e6; --sky-l:#eefbf5; --teal:#8d640e; --mint:#fff0cc; --mint-d:#8d640e; --sand:#e1ebff; --sand-d:#3a66c4; --coral:#b24a34; --coral-l:#ffe3da; --lilac:#e1ebff; --lilac-d:#3a66c4; --blush:#ffe3da; --blush-d:#b24a34; --bg:#f6fbf8; --bg2:#e9f5ef; --ink:#13322b; --muted:#567167; --line:#d6ece1; --line-2:#b9dfcd; --grad:linear-gradient(120deg,#bcefd8,#fbe5ae,#d0e0ff); --grad-2:linear-gradient(120deg,#56cba1,#f0c25a,#86a8f5,#56cba1); --fx-bar:linear-gradient(90deg,#56cba1,#f0c25a,#86a8f5,#56cba1); --press:0 4px 0 #a9dcc6 }
+:root{ --navy:#13322b; --navy-2:#1d6852; --sky:#56cba1; --sky-d:#0f7857; --sky-m:#d4f4e6; --sky-l:#eefbf5; --teal:#8d640e; --mint:#fff0cc; --mint-d:#8d640e; --sand:#e1ebff; --sand-d:#3a66c4; --coral:#b24a34; --coral-l:#ffe3da; --lilac:#e1ebff; --lilac-d:#3a66c4; --blush:#ffe3da; --blush-d:#b24a34; --bg:#f6fbf8; --bg2:#e9f5ef; --ink:#13322b; --muted:#567167; --line:#d6ece1; --line-2:#b9dfcd; --grad:linear-gradient(120deg,#bcefd8,#fbe5ae,#d0e0ff); --grad-2:linear-gradient(120deg,#b1e9d3,#dff7ec,#b1e9d3); --fx-bar:linear-gradient(90deg,#b1e9d3,#dff7ec,#b1e9d3); --press:0 4px 0 #95e0c4 }
 :root{ --font:"Assistant",system-ui,sans-serif; --head:"Suez One","Assistant",Georgia,serif; --r:18px; --r-sm:12px }
-html[data-theme="dark"]{ --navy:#ecfbf4; --navy-2:#a6f0d2; --sky:#6fe0b5; --sky-d:#6fe0b5; --sky-m:#174a3a; --sky-l:#123228; --teal:#f3cf6d; --mint:#3a3217; --mint-d:#f3cf6d; --sand:#1f2c4d; --sand-d:#9fbcff; --coral:#ffa58f; --coral-l:#432a24; --lilac:#1f2c4d; --lilac-d:#9fbcff; --blush:#432a24; --blush-d:#ffa58f; --bg:#0e1c18; --bg2:#132520; --ink:#ecfbf4; --muted:#9fc0b4; --line:#244239; --line-2:#2f5549; --grad:linear-gradient(120deg,#3fae86,#c9a043,#6688d6); --grad-2:linear-gradient(120deg,#56cba1,#e0b450,#7d9cf0,#56cba1); --fx-bar:linear-gradient(90deg,#56cba1,#e0b450,#7d9cf0,#56cba1); --card:rgba(21,42,36,.9); --solid:#16302a }
+html[data-theme="dark"]{ --navy:#ecfbf4; --navy-2:#a6f0d2; --sky:#6fe0b5; --sky-d:#6fe0b5; --sky-m:#174a3a; --sky-l:#123228; --teal:#f3cf6d; --mint:#3a3217; --mint-d:#f3cf6d; --sand:#1f2c4d; --sand-d:#9fbcff; --coral:#ffa58f; --coral-l:#432a24; --lilac:#1f2c4d; --lilac-d:#9fbcff; --blush:#432a24; --blush-d:#ffa58f; --bg:#0e1c18; --bg2:#132520; --ink:#ecfbf4; --muted:#9fc0b4; --line:#244239; --line-2:#2f5549; --grad:linear-gradient(120deg,#3fae86,#c9a043,#6688d6); --grad-2:linear-gradient(120deg,#367e65,#296853,#367e65); --fx-bar:linear-gradient(90deg,#367e65,#296853,#367e65); --card:rgba(21,42,36,.9); --solid:#16302a }
 .blobs span:nth-child(1){ background:#c9f1df!important }
 .blobs span:nth-child(2){ background:#fcebc2!important }
 .blobs span:nth-child(3){ background:#d9e6ff!important }
 .blobs span:nth-child(4){ background:#ffe3da!important }
-.bg::after{ background:conic-gradient(from 0deg at 50% 50%,#56cba133,#f0c25a33,#86a8f533,#56cba133)!important }
+.bg::after{ background:conic-gradient(from 0deg at 50% 50%,#b1e9d333,#dff7ec33,#b1e9d333)!important }
 ::selection{ background:#d4f4e6; color:#13322b }
 
-/* Jobly: a career dashboard. Rising lines, a growing underline and a polished sheen */
-.bg{ background-image:repeating-linear-gradient(-35deg,transparent 0 46px,color-mix(in srgb,var(--line) 70%,transparent) 46px 47px)!important; background-size:auto!important }
+/* Jobly: a calm career dashboard. A growing underline */
 .hello h1{ position:relative; display:inline-block; padding-bottom:6px }
-.hello h1::after{ content:""; position:absolute; bottom:0; inset-inline-start:0; height:5px; width:0; border-radius:4px;
-  background:linear-gradient(90deg,var(--sky-d),var(--mint-d)); animation:jb-grow 1.2s .3s cubic-bezier(.6,.1,.2,1) forwards }
+.hello h1::after{ content:""; position:absolute; bottom:0; inset-inline-start:0; height:4px; width:0; border-radius:4px;
+  background:linear-gradient(90deg,var(--sky),var(--sky-m)); animation:jb-grow 1.2s .3s cubic-bezier(.6,.1,.2,1) forwards }
 @keyframes jb-grow{ to{ width:72% } }
-.btn.primary{ position:relative; overflow:hidden }
-.btn.primary::after{ content:""; position:absolute; inset:0; background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);
-  transform:translateX(-120%); animation:jb-sheen 4.5s 1.5s ease-in-out infinite; pointer-events:none }
-@keyframes jb-sheen{ 0%,70%{ transform:translateX(-120%) } 100%{ transform:translateX(120%) } }
 h1,h2,h3{ font-weight:400 }
 .stat b,.stat strong{ font-variant-numeric:tabular-nums }
+
+/* Clean pastel: plain background, soft single-color buttons and readable titles */
+.bg{ background-image:none!important; opacity:1!important }
+.bg::after{ display:none!important }
+h1 u,h1 em,.hero h1 span{ background:linear-gradient(120deg,var(--sky-d),var(--navy-2),var(--sky-d))!important; background-size:300% 100%!important; -webkit-background-clip:text!important; background-clip:text!important }
+.btn.primary,.fab,.tab-pill,.chip[aria-pressed="true"],.step > span,.tnav.on,.sc-next,.top-add:not([hidden]){ background:var(--grad-2)!important; background-size:300% 100%!important; color:var(--navy)!important; box-shadow:0 3px 0 var(--sky-m),0 6px 14px -8px color-mix(in srgb,var(--sky-d) 40%,transparent)!important }
+html[data-theme="dark"] .btn.primary,html[data-theme="dark"] .fab,html[data-theme="dark"] .tab-pill,html[data-theme="dark"] .tnav.on,html[data-theme="dark"] .top-add:not([hidden]){ box-shadow:0 3px 0 rgba(0,0,0,.25)!important }
+.blobs span{ opacity:.45!important }
