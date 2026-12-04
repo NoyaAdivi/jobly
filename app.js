@@ -31,6 +31,8 @@
         <p class="muted" style="margin-top:0">${L('הפרטים האלה נכנסים לבד לכל מכתב שכותבים.', 'These details go into every text you write.')}</p>
         <div class="settings"><button class="set-row" data-act="profile"><span class="e">📝</span><span><b>${prof.name ? esc(prof.name) : L('מילוי הפרופיל', 'Fill in your profile')}</b><small>${prof.degree ? esc(prof.degree) : L('שם, תואר, כישורים ופרויקטים', 'Name, degree, skills and projects')}</small></span><span>←</span></button>
         <button class="set-row" data-act="ai"><span class="e">🤖</span><span><b>${L('כתיבה עם Gemini', 'Writing with Gemini')}</b><small>${K().store.get('key', '') ? L('מחובר', 'Connected') : L('לא חובה. בלי זה הטקסטים נבנים מתבניות מקצועיות', 'Optional. Without it texts are built from professional templates')}</small></span><span>←</span></button>
+        <button class="set-row" data-act="backup-full"><span class="e">🗄️</span><span><b>${L('גיבוי מלא', 'Full backup')}</b><small>${L('כל ההגשות והפרופיל, לשחזור בכל מכשיר', 'All applications and your profile, to restore anywhere')}</small></span><span>←</span></button>
+        <button class="set-row" data-act="restore"><span class="e">♻️</span><span><b>${L('שחזור מגיבוי', 'Restore a backup')}</b><small>${L('בוחרים קובץ jobly-backup.json', 'Pick a jobly-backup.json file')}</small></span><span>←</span></button>
         <button class="set-row" data-act="backup"><span class="e">💾</span><span><b>${L('גיבוי המעקב', 'Back up the tracker')}</b><small>CSV ${L('לאקסל', 'for Excel')}</small></span><span>←</span></button></div></section>`;
     }
   };
@@ -205,6 +207,30 @@ ${EN() ? 'Keep it short, warm and specific. Return only the text.' : 'קצר, ח
       opened(a) { K().toast(`↗ ${K().L('נפתח', 'Opened')} ${K().esc(a.dataset.s)}. ${K().L('מצאת משהו? שומרים אותו למטה', 'Found something? Save it below')}`); },
       profile: profileSheet, ai: aiSheet,
       'key-off'() { K().store.set('key', ''); K().closeSheet(); K().refresh(); K().toast(K().L('🔌 Gemini נותק', '🔌 Gemini disconnected')); },
+      'backup-full'() {
+        const data = { app: 'jobly', v: 1, at: new Date().toISOString(), apps, prof };
+        K().download('jobly-backup.json', JSON.stringify(data, null, 2), 'application/json');
+        K().toast(K().L(`🗄️ הגיבוי ירד (${apps.length} הגשות)`, `🗄️ Backup downloaded (${apps.length} applications)`));
+      },
+      restore() {
+        const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+        inp.onchange = async () => {
+          const f = inp.files && inp.files[0]; if (!f) return; const L = K().L;
+          try {
+            if (f.size > 5e6) throw new Error('big');
+            const d = JSON.parse(await f.text());
+            if (!d || d.app !== 'jobly' || !Array.isArray(d.apps)) throw new Error('shape');
+            const clean = d.apps.filter(a => a && typeof a === 'object' && typeof a.id === 'string').slice(0, 2000)
+              .map(a => ({ ...a, role: String(a.role || ''), company: String(a.company || ''), notes: String(a.notes || ''), link: /^https?:\/\//.test(a.link || '') ? String(a.link) : '', status: ST.some(t => t[0] === a.status) ? a.status : 'saved', updated: +a.updated || Date.now() }));
+            const before = apps.slice(), prevProf = { ...prof };
+            const byId = new Map(apps.map(a => [a.id, a])); clean.forEach(a => byId.set(a.id, a));
+            apps = [...byId.values()]; if (d.prof && typeof d.prof === 'object') prof = { ...prof, ...d.prof };
+            save(); K().refresh();
+            K().toast(L(`♻️ שוחזרו ${clean.length} הגשות`, `♻️ Restored ${clean.length} applications`), { undo: () => { apps = before; prof = prevProf; save(); K().refresh(); } });
+          } catch { K().toast(L('😕 זה לא קובץ גיבוי של Jobly', '😕 That is not a Jobly backup file')); }
+        };
+        inp.click();
+      },
       backup() {
         if (!apps.length) { K().toast(K().L('עוד אין הגשות לגבות', 'No applications to back up yet')); return; }
         const q = s => `"${String(s || '').replace(/"/g, '""')}"`;
