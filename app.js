@@ -5,7 +5,7 @@
   const J = () => window.JOBLY;
   const ST = [['saved', '🔖', 'שמורה', 'Saved'], ['applied', '📨', 'הוגשה', 'Applied'], ['interview', '🎤', 'ראיון', 'Interview'], ['offer', '🎉', 'הצעה', 'Offer'], ['no', '🌧️', 'לא התקדם', 'Closed']];
   // Jobly's own AI service on Vercel (api/ai.js in this repo), used when the visitor has no Gemini key
-  const AI_API = 'https://jobly.vercel.app/api/ai';
+  const AI_API = 'https://jobly-flax.vercel.app/api/ai';
   const KINDS = [['cover', '✉️', 'מכתב מקדים', 'Cover letter'], ['follow', '🔁', 'מעקב אחרי הגשה', 'Follow up'], ['thanks', '🙏', 'תודה אחרי ראיון', 'Thank you note'], ['recruiter', '💬', 'הודעה למגייס/ת', 'Message to a recruiter'], ['about', '🙋', 'קצת עליי', 'About me']];
   let apps = [], prof = {}, sFilter = 'all', role = 'dev', city = 0, kind = 'cover', draft = '', draftFor = '', busy = false;
   const save = () => { K().store.set('apps', apps); K().store.set('prof', prof); };
