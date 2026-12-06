@@ -4,6 +4,8 @@
   const K = () => window.Core;
   const J = () => window.JOBLY;
   const ST = [['saved', '🔖', 'שמורה', 'Saved'], ['applied', '📨', 'הוגשה', 'Applied'], ['interview', '🎤', 'ראיון', 'Interview'], ['offer', '🎉', 'הצעה', 'Offer'], ['no', '🌧️', 'לא התקדם', 'Closed']];
+  // Jobly's own AI service on Vercel (api/ai.js in this repo), used when the visitor has no Gemini key
+  const AI_API = 'https://jobly.vercel.app/api/ai';
   const KINDS = [['cover', '✉️', 'מכתב מקדים', 'Cover letter'], ['follow', '🔁', 'מעקב אחרי הגשה', 'Follow up'], ['thanks', '🙏', 'תודה אחרי ראיון', 'Thank you note'], ['recruiter', '💬', 'הודעה למגייס/ת', 'Message to a recruiter'], ['about', '🙋', 'קצת עליי', 'About me']];
   let apps = [], prof = {}, sFilter = 'all', role = 'dev', city = 0, kind = 'cover', draft = '', draftFor = '', busy = false;
   const save = () => { K().store.set('apps', apps); K().store.set('prof', prof); };
@@ -30,7 +32,7 @@
       <section class="card"><div class="card-h"><h2>🙋 ${L('הפרופיל שלי', 'My profile')}</h2><span class="pill ${filled === 4 ? 'mint' : ''}">${filled}/4</span></div>
         <p class="muted" style="margin-top:0">${L('הפרטים האלה נכנסים לבד לכל מכתב שכותבים.', 'These details go into every text you write.')}</p>
         <div class="settings"><button class="set-row" data-act="profile"><span class="e">📝</span><span><b>${prof.name ? esc(prof.name) : L('מילוי הפרופיל', 'Fill in your profile')}</b><small>${prof.degree ? esc(prof.degree) : L('שם, תואר, כישורים ופרויקטים', 'Name, degree, skills and projects')}</small></span><span>←</span></button>
-        <button class="set-row" data-act="ai"><span class="e">🤖</span><span><b>${L('כתיבה עם Gemini', 'Writing with Gemini')}</b><small>${K().store.get('key', '') ? L('מחובר', 'Connected') : L('לא חובה. בלי זה הטקסטים נבנים מתבניות מקצועיות', 'Optional. Without it texts are built from professional templates')}</small></span><span>←</span></button>
+        <button class="set-row" data-act="ai"><span class="e">🤖</span><span><b>${L('כתיבה עם Gemini', 'Writing with Gemini')}</b><small>${K().store.get('key', '') ? L('מחובר עם המפתח שלך', 'Connected with your key') : L('פועל. מפתח אישי לא חובה', 'On. A personal key is optional')}</small></span><span>←</span></button>
         <button class="set-row" data-act="backup-full"><span class="e">🗄️</span><span><b>${L('גיבוי מלא', 'Full backup')}</b><small>${L('כל ההגשות והפרופיל, לשחזור בכל מכשיר', 'All applications and your profile, to restore anywhere')}</small></span><span>←</span></button>
         <button class="set-row" data-act="restore"><span class="e">♻️</span><span><b>${L('שחזור מגיבוי', 'Restore a backup')}</b><small>${L('בוחרים קובץ jobly-backup.json', 'Pick a jobly-backup.json file')}</small></span><span>←</span></button>
         <button class="set-row" data-act="backup"><span class="e">💾</span><span><b>${L('גיבוי המעקב', 'Back up the tracker')}</b><small>CSV ${L('לאקסל', 'for Excel')}</small></span><span>←</span></button></div></section>`;
@@ -104,15 +106,26 @@
   async function generate() {
     const { L, store, toast, refresh, EN } = K(), a = apps.find(x => x.id === draftFor);
     const key = store.get('key', '');
-    if (!key) { draft = template(kind, a); refresh(); return; }
     busy = true; refresh();
+    if (!key) { // no personal key: Jobly's own AI service writes it (limited per day), else the template
+      try {
+        const r = await fetch(AI_API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind, en: EN(), job: { role: a?.role, company: a?.company, notes: a?.notes }, profile: prof }), signal: AbortSignal.timeout(30000) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.text) throw new Error(j.error || r.status);
+        draft = j.text;
+      } catch (e) {
+        draft = template(kind, a);
+        toast(String(e.message) === 'daily limit' ? L('🤖 הגעת למגבלת הכתיבה היומית, הנה טקסט מהתבנית', '🤖 Daily AI limit reached, here is a template text') : L('🤖 ה־AI לא זמין כרגע, הנה טקסט מהתבנית', '🤖 AI is not available right now, here is a template text'));
+      }
+      busy = false; refresh(); return;
+    }
     const k = KINDS.find(x => x[0] === kind);
     const prompt = `${EN() ? 'Write in English' : 'כתוב בעברית טבעית ומקצועית, בלי מקפים ארוכים'}. ${EN() ? 'Write a' : 'כתוב'} ${EN() ? k[3] : k[2]} ${EN() ? 'for a student job application' : 'למועמדות למשרת סטודנט'}.
 ${EN() ? 'Role' : 'תפקיד'}: ${a?.role || '-'} | ${EN() ? 'Company' : 'חברה'}: ${a?.company || '-'} | ${EN() ? 'Notes about the job' : 'הערות על המשרה'}: ${a?.notes || '-'}
 ${EN() ? 'Candidate' : 'המועמד/ת'}: ${prof.name || '-'}, ${prof.degree || '-'}. ${EN() ? 'Skills' : 'כישורים'}: ${prof.skills || '-'}. ${EN() ? 'Projects' : 'פרויקטים'}: ${prof.projects || '-'}. ${EN() ? 'Contact' : 'פרטי קשר'}: ${[prof.email, prof.phone, prof.linkedin].filter(Boolean).join(', ') || '-'}.
 ${EN() ? 'Keep it short, warm and specific. Return only the text.' : 'קצר, חם וספציפי. החזר רק את הטקסט עצמו.'}`;
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: .8 } }) });
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodeURIComponent(key)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: .8 } }) });
       if (!r.ok) throw new Error(r.status);
       const j = await r.json(); draft = (j.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '').replace(/[—–]/g, ',').trim() || template(kind, a);
     } catch (e) { draft = template(kind, a); toast(L('🤖 Gemini לא ענה, הנה טקסט מהתבנית', '🤖 Gemini did not answer, here is a template text')); }
@@ -162,7 +175,7 @@ ${EN() ? 'Keep it short, warm and specific. Return only the text.' : 'קצר, ח
   }
   function aiSheet() {
     const { L, sheet, store, esc } = K();
-    sheet(() => `<h2 id="sheet-title">🤖 ${L('כתיבה עם Gemini', 'Writing with Gemini')}</h2><p class="muted" style="margin-top:-6px">${L('עם מפתח חינמי של Google Gemini, כל טקסט נכתב מחדש במיוחד בשבילך לפי המשרה והפרופיל. בלי מפתח, Jobly משתמש בתבניות מקצועיות.', 'With a free Google Gemini key, every text is written fresh for you from the job and your profile. Without a key, Jobly uses professional templates.')}</p>
+    sheet(() => `<h2 id="sheet-title">🤖 ${L('כתיבה עם Gemini', 'Writing with Gemini')}</h2><p class="muted" style="margin-top:-6px">${L('כל טקסט נכתב עם Gemini במיוחד בשבילך לפי המשרה והפרופיל, בלי שום הגדרה. יש מגבלה יומית קטנה, ואם רוצים בלי מגבלה אפשר לחבר מפתח חינמי משלך.', 'Every text is written with Gemini just for you, from the job and your profile, with no setup. There is a small daily limit, and you can connect your own free key for no limit.')}</p>
       <form class="form" data-form="key"><label class="field"><span>${L('מפתח API', 'API key')}</span><input type="password" name="key" dir="ltr" autocomplete="off" value="${esc(store.get('key', ''))}" placeholder="AIza..."><small class="hint">${L('נשמר רק בדפדפן הזה.', 'Kept only in this browser.')} <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">${L('איך משיגים מפתח?', 'How do I get a key?')}</a></small></label>
       <div class="actions"><button class="btn primary">💾 ${L('שמירה', 'Save')}</button>${store.get('key', '') ? `<button type="button" class="btn soft" data-act="key-off">🔌 ${L('ניתוק', 'Disconnect')}</button>` : ''}</div></form>`);
   }
@@ -179,12 +192,12 @@ ${EN() ? 'Keep it short, warm and specific. Return only the text.' : 'קצר, ח
     title: ['Jobly · עבודה לסטודנטים', 'Jobly · Student jobs'],
     desc: ['Jobly: מוצאים משרת סטודנט, עוקבים אחרי כל מועמדות וכותבים מכתבים מקצועיים בעזרת AI.', 'Jobly: find a student job, track every application and write professional texts with AI.'],
     tagline: ['מוצאים משרת סטודנט, עוקבים אחרי כל הגשה וכותבים מכתבים מקצועיים', 'Find a student job, track every application and write professional texts'],
-    privacy: { he: 'כל ההגשות והפרופיל נשמרים רק בדפדפן שלך. החיפוש פותח את אתרי הדרושים עצמם בלשונית חדשה. אם מחברים מפתח Gemini, נשלחים ל־Google רק פרטי המשרה והפרופיל כדי לכתוב את הטקסט.', en: 'All applications and your profile are kept only in your browser. Search opens the job sites themselves in a new tab. If you connect a Gemini key, only the job details and your profile are sent to Google to write the text.' },
+    privacy: { he: 'כל ההגשות והפרופיל נשמרים רק בדפדפן שלך. החיפוש פותח את אתרי הדרושים עצמם בלשונית חדשה. כשכותבים טקסט עם AI, נשלחים ל־Gemini של Google (דרך שירות קטן של Jobly, או ישירות אם חיברת מפתח משלך) רק פרטי המשרה והפרופיל, וכלום לא נשמר.', en: 'All applications and your profile are kept only in your browser. Search opens the job sites themselves in a new tab. When you write a text with AI, only the job details and your profile are sent to Google Gemini (through a small Jobly service, or directly if you connected your own key), and nothing is stored.' },
     terms: { he: 'Jobly לא קשור לאתרי הדרושים שאליהם הוא מקשר. כדאי לקרוא כל טקסט שנוצר לפני ששולחים אותו.', en: 'Jobly is not connected to the job sites it links to. Read every generated text before sending it.' },
     help: [['🔎', 'מחפשים בכל האתרים', 'בוחרים תחום ועיר ופותחים חיפוש מוכן ב־LinkedIn, AllJobs, Drushim ועוד.', 'Search every site', 'Pick a field and a city and open a ready search on LinkedIn, AllJobs, Drushim and more.'],
       ['📌', 'עוקבים אחרי כל הגשה', 'שמורה, הוגשה, ראיון, הצעה. עם תאריך לצעד הבא, כדי ששום דבר לא יתפספס.', 'Track every application', 'Saved, applied, interview, offer. With a next step date so nothing slips.'],
       ['✍️', 'כותבים בלחיצה', 'מכתב מקדים, מעקב, תודה אחרי ראיון והודעה למגייס, עם הפרטים שלך.', 'Write in one tap', 'Cover letter, follow up, thank you note and a recruiter message, with your details.'],
-      ['🤖', 'AI לא חובה', 'עם מפתח Gemini חינמי הטקסטים נכתבים במיוחד לכל משרה.', 'AI is optional', 'With a free Gemini key, texts are written for each job.']],
+      ['🤖', 'כתיבה עם AI', 'כל טקסט נכתב עם Gemini במיוחד למשרה, בלי מפתח ובלי הגדרות.', 'Writing with AI', 'Every text is written with Gemini for the job, no key and no setup.']],
     views: [{ id: 'home', icon: '🏠', he: 'בית', en: 'Home', ...home }, { id: 'search', icon: '🔎', he: 'חיפוש', en: 'Search', ...search }, { id: 'tracker', icon: '📌', he: 'מעקב', en: 'Tracker', ...tracker }, { id: 'write', icon: '✍️', he: 'כתיבה', en: 'Write', ...write }],
     badges: () => ({ tracker: apps.filter(a => a.next && a.next <= today() && !['offer', 'no'].includes(a.status)).length }),
     fab: t => t === 'tracker' || t === 'home' ? K().L('הגשה חדשה', 'New application') : null,

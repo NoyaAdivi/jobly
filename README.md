@@ -76,11 +76,11 @@
   </tr>
   <tr valign="top">
     <td valign="top" width="33%">
-      <p><b>🤖 AI is optional</b></p>
+      <p><b>🤖 AI with no setup</b></p>
       <ul>
-        <li>With a free <a href="app.js"><b>Gemini</b></a> key every text is written fresh</li>
-        <li>Without a key: professional templates in Hebrew and English</li>
-        <li>The key stays in the browser</li>
+        <li>Every text is written fresh with <a href="api/ai.js"><b>Gemini</b></a>, no key needed</li>
+        <li>Daily limit, then professional templates in Hebrew and English</li>
+        <li>Your own free key removes the limit and stays in the browser</li>
       </ul>
     </td>
     <td valign="top" width="33%">
@@ -181,7 +181,7 @@ jobly/
 <details>
 <summary><b>🙏 Credits</b></summary>
 
-Gemini API של Google, לא חובה · Fonts [Rubik](https://fonts.google.com/specimen/Rubik) and [Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL OFL) · Design based on [Nestly](https://github.com/NoyaAdivi/nestly)
+Google Gemini API through a [Vercel function](api/ai.js) · Fonts [Rubik](https://fonts.google.com/specimen/Rubik) and [Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL OFL) · Design based on [Nestly](https://github.com/NoyaAdivi/nestly)
 </details>
 
 <div>

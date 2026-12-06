@@ -78,9 +78,9 @@
     <td valign="top" width="33%" dir="rtl">
       <p><b>🤖 AI לא חובה</b></p>
       <ul>
-        <li>עם מפתח <a href="app.js"><b>Gemini</b></a> חינמי כל טקסט נכתב מחדש</li>
-        <li>בלי מפתח: תבניות מקצועיות בעברית ובאנגלית</li>
-        <li>המפתח נשמר רק בדפדפן</li>
+        <li>כל טקסט נכתב מחדש עם <a href="api/ai.js"><b>Gemini</b></a>, בלי מפתח</li>
+        <li>מגבלה יומית, ואחריה תבניות מקצועיות בעברית ובאנגלית</li>
+        <li>מפתח חינמי משלך מסיר את המגבלה ונשמר רק בדפדפן</li>
       </ul>
     </td>
     <td valign="top" width="33%" dir="rtl">
@@ -181,7 +181,7 @@ jobly/
 <details dir="rtl">
 <summary><b>🙏 קרדיטים</b></summary>
 
-Gemini API של Google, לא חובה · גופנים [Rubik](https://fonts.google.com/specimen/Rubik) ו־[Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL OFL) · העיצוב מבוסס על [Nestly](https://github.com/NoyaAdivi/nestly)
+Gemini API של Google דרך [פונקציה ב־Vercel](api/ai.js) · גופנים [Rubik](https://fonts.google.com/specimen/Rubik) ו־[Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL OFL) · העיצוב מבוסס על [Nestly](https://github.com/NoyaAdivi/nestly)
 </details>
 
 <div dir="rtl">

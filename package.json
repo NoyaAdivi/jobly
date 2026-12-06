@@ -1,0 +1,7 @@
+{
+  "name": "jobly",
+  "private": true,
+  "type": "module",
+  "description": "Static site on GitHub Pages, plus one Vercel function (api/ai.js) that writes with Gemini using GEMINI_API_KEY",
+  "engines": { "node": ">=20" }
+}
