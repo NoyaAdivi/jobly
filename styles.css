@@ -833,3 +833,76 @@ html[data-theme="dark"] .lang-btn b{ color:#eaf2ff }
   main,.site-foot{ max-width:min(1520px,90vw)!important }
   .topbar{ padding-inline:max(16px,calc(50% - 760px))!important }
 }
+
+/* =========================================================
+   The menu: always in the same place, never moves
+   Phones: a fixed header with the logo and one settings button, and a fixed tab bar at the bottom.
+   Wide screens: a fixed side menu. Its size never depends on the page you are on.
+   Each site colors it through the --nav-* variables in its own theme file.
+   ========================================================= */
+:root{ --rail:252px; --head-h:64px;
+  --nav-bg:var(--solid); --nav-ink:var(--ink); --nav-muted:var(--muted); --nav-line:var(--line);
+  --nav-on:var(--sky-m); --nav-on-ink:var(--navy); --nav-hover:var(--sky-l); --nav-font:var(--font) }
+.topbar,.topbar *,.tabbar,.tabbar *{ animation:none!important }
+.topbar .brand,.topbar .logo-wrap,.tnav,.tnav *,.cfg-btn,.cfg-btn *,.top-add,.tab,.tab *{ transform:none!important; transition:background-color .2s ease,color .2s ease,border-color .2s ease!important }
+.logo-wrap::after,.brand-txt b::after{ display:none!important }
+.tab-pill{ display:none!important }
+.topbar{ position:fixed!important; top:0; inset-inline:0; z-index:50; height:calc(var(--head-h) + env(safe-area-inset-top)); padding:env(safe-area-inset-top) 14px 0!important;
+  display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--nav-bg)!important; border:0!important; border-bottom:1.5px solid var(--nav-line)!important;
+  box-shadow:none!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; font-family:var(--nav-font) }
+.topbar::before,.topbar::after{ content:none!important }
+body{ padding-top:calc(var(--head-h) + env(safe-area-inset-top)) }
+.brand{ display:flex; align-items:center; gap:10px; min-width:0; color:var(--nav-ink) }
+.brand-txt b{ color:var(--nav-ink)!important; font-size:1.3rem!important }
+.brand-txt small{ color:var(--nav-muted)!important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.logo-wrap{ width:44px!important; height:44px!important; border-radius:14px!important; border:1.5px solid var(--nav-line)!important; box-shadow:none!important; flex:none }
+.logo-wrap img{ width:40px!important; height:40px!important }
+.topnav{ display:none!important }
+.rail-foot{ display:flex; align-items:center; gap:8px; flex:none }
+.rail-foot .sync,.rail-foot .top-add{ display:none!important }
+.cfg-btn{ display:flex; align-items:center; justify-content:center; gap:8px; width:44px; height:44px; border-radius:14px; background:transparent; border:1.5px solid var(--nav-line); color:var(--nav-ink); font-size:1.15rem }
+.cfg-btn:hover{ background:var(--nav-hover) }
+.cfg-t{ display:none }
+.tabbar{ background:var(--nav-bg)!important; border:1.5px solid var(--nav-line)!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; font-family:var(--nav-font) }
+.tab{ color:var(--nav-muted)!important; border-radius:18px }
+.tab:hover:not(.on){ background:var(--nav-hover) }
+.tab.on{ background:var(--nav-on)!important; color:var(--nav-on-ink)!important }
+.tab .ico{ transform:none!important }
+@media (max-width:879px){ .toasts{ top:calc(var(--head-h) + 12px + env(safe-area-inset-top))!important } }
+@media (min-width:880px){
+  body{ padding-top:0; padding-inline-start:var(--rail) }
+  .topbar{ inset-inline:auto; inset-inline-start:0; bottom:0; width:var(--rail); height:auto; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:6px;
+    padding:22px 16px 18px!important; border-bottom:0!important; border-inline-end:1.5px solid var(--nav-line)!important; overflow-y:auto }
+  .brand{ padding:4px 6px 16px; margin-bottom:6px; border-bottom:1.5px dashed var(--nav-line) }
+  .brand-txt small{ white-space:normal }
+  .topnav{ display:flex!important; flex-direction:column; gap:4px; padding:0!important; background:none!important; border:0!important; box-shadow:none!important }
+  .tnav{ display:flex!important; align-items:center; gap:12px; width:100%; min-height:48px; padding:0 14px!important; border-radius:14px!important; font-size:1rem!important; font-weight:600!important;
+    color:var(--nav-muted)!important; background:transparent!important; box-shadow:none!important; text-align:start }
+  .tnav:hover{ background:var(--nav-hover)!important; color:var(--nav-ink)!important }
+  .tnav.on{ background:var(--nav-on)!important; color:var(--nav-on-ink)!important; font-weight:700!important }
+  .tn-ico{ width:26px; text-align:center; font-size:1.2rem }
+  .tn-t{ flex:1 }
+  .tnav .tb{ margin-inline-start:auto }
+  .rail-foot{ margin-top:auto; flex-direction:column; align-items:stretch; gap:8px; padding-top:14px }
+  .rail-foot .top-add{ display:flex!important; align-items:center; justify-content:center; gap:8px; min-height:48px; border-radius:14px; font:700 .98rem var(--nav-font); color:var(--nav-on-ink)!important;
+    background:var(--nav-on)!important; border:1.5px solid var(--nav-line)!important; box-shadow:none!important; animation:none!important }
+  .rail-foot .top-add[hidden]{ visibility:hidden }
+  .rail-foot .top-add:hover{ filter:brightness(.97) }
+  .rail-foot .sync{ display:flex!important; justify-content:center; background:transparent!important; border:0!important; color:var(--nav-muted) }
+  .rail-foot .sync span{ display:inline!important }
+  .cfg-btn{ width:100%; height:48px; justify-content:flex-start; padding:0 14px; gap:12px; font:600 1rem var(--nav-font); color:var(--nav-muted) }
+  .cfg-btn:hover{ color:var(--nav-ink) }
+  .cfg-i{ width:26px; text-align:center }
+  .cfg-t{ display:inline }
+  .tabbar,.fab{ display:none!important }
+  .na-top{ inset-inline-end:24px!important }
+  .toasts{ inset-inline-start:calc(var(--rail) + 24px) }
+}
+/* the settings sheet */
+.cfg-list{ display:grid; gap:10px; margin-top:14px }
+.cfg-row{ display:flex; align-items:center; gap:14px; width:100%; padding:12px 14px; border-radius:16px; text-align:start; background:var(--sky-l); border:1.5px solid var(--line); color:var(--ink) }
+.cfg-row:hover{ border-color:var(--line-2) }
+.cfg-ri{ flex:none; width:44px; height:44px; display:grid; place-items:center; border-radius:13px; background:var(--solid); font-size:1.3rem }
+.cfg-rt{ display:flex; flex-direction:column; gap:2px } .cfg-rt b{ font-size:1rem } .cfg-rt small{ color:var(--muted); font-size:.84rem }
+.cfg-status{ display:flex; align-items:center; gap:8px; margin:16px 2px 2px; color:var(--muted); font-size:.88rem }
+.cfg-status i{ width:9px; height:9px; border-radius:50%; background:#b4c2d8 } .cfg-status i.ok{ background:var(--mint-d) }

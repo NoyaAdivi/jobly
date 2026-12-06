@@ -96,7 +96,8 @@
       <ul>
         <li><a href="noya-kit.js"><b>A draggable accessibility button</b></a></li>
         <li><b>Dark mode</b>, Hebrew and English</li>
-        <li>The <a href="styles.css"><b>Nestly</b></a> design</li>
+        <li>Its own <a href="theme.css"><b>paper planes design</b></a>: folder cards with tabs, a menu where the current page is a file folder, and a paper plane that flies your application out and comes back with an interview</li>
+        <li>A <b>fixed menu</b> that stays in the same place on every page, with one settings button for language, dark mode and help</li>
         <li><a href="faq.js"><b>A searchable FAQ</b></a></li>
       </ul>
     </td>
@@ -163,8 +164,10 @@ jobly/
 ├── index.html            App shell
 ├── app.js                Home, search, tracker, writing
 ├── jobs.js               Fields and job sites
-├── styles.css            Nestly design, animations, dark mode
+├── styles.css            Shared layout, fixed menu, dark mode
 ├── app.css               Components of this site
+├── theme.css             The site's own design
+├── theme.js              The motion of that design
 ├── core.js               Navigation, sheets, language, toasts
 ├── noya-kit.js           Draggable accessibility button + dark mode
 ├── noya-app.js           FAQ, installable app
@@ -181,7 +184,7 @@ jobly/
 <details>
 <summary><b>🙏 Credits</b></summary>
 
-Google Gemini API through a [Vercel function](api/ai.js) · Fonts [Rubik](https://fonts.google.com/specimen/Rubik) and [Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL OFL) · Design based on [Nestly](https://github.com/NoyaAdivi/nestly)
+Google Gemini API through a [Vercel function](api/ai.js) · Fonts [Suez One](https://fonts.google.com/specimen/Suez+One) and [Assistant](https://fonts.google.com/specimen/Assistant) (SIL OFL) · Design based on [Nestly](https://github.com/NoyaAdivi/nestly)
 </details>
 
 <div>

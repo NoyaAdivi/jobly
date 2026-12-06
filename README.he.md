@@ -96,7 +96,8 @@
       <ul>
         <li><a href="noya-kit.js"><b>כפתור נגישות שאפשר להזיז</b></a></li>
         <li><b>מצב כהה</b>, עברית ואנגלית</li>
-        <li>עיצוב <a href="styles.css"><b>Nestly</b></a></li>
+        <li><a href="theme.css"><b>עיצוב מטוסי נייר</b></a> משלו: כרטיסים כמו תיקיות עם לשונית, תפריט שבו הדף הנוכחי הוא תיקייה, ומטוס נייר ששולח את ההגשה וחוזר עם ראיון</li>
+        <li><b>תפריט קבוע</b> שנשאר באותו מקום בכל עמוד, עם כפתור הגדרות אחד לשפה, מצב כהה ועזרה</li>
         <li><a href="faq.js"><b>שאלות נפוצות עם חיפוש</b></a></li>
       </ul>
     </td>
@@ -163,8 +164,10 @@ jobly/
 ├── index.html            מעטפת האתר
 ├── app.js                בית, חיפוש, מעקב, כתיבה
 ├── jobs.js               תחומים ואתרי דרושים
-├── styles.css            עיצוב Nestly, אנימציות, מצב כהה
+├── styles.css            מבנה משותף, תפריט קבוע, מצב כהה
 ├── app.css               רכיבים של האתר הזה
+├── theme.css             העיצוב הייחודי של האתר
+├── theme.js              האנימציות של העיצוב
 ├── core.js               ניווט, חלונות, שפה, הודעות
 ├── noya-kit.js           כפתור נגישות שאפשר להזיז + מצב כהה
 ├── noya-app.js           שאלות נפוצות, התקנה כאפליקציה
@@ -181,7 +184,7 @@ jobly/
 <details dir="rtl">
 <summary><b>🙏 קרדיטים</b></summary>
 
-Gemini API של Google דרך [פונקציה ב־Vercel](api/ai.js) · גופנים [Rubik](https://fonts.google.com/specimen/Rubik) ו־[Fredoka](https://fonts.google.com/specimen/Fredoka) (SIL OFL) · העיצוב מבוסס על [Nestly](https://github.com/NoyaAdivi/nestly)
+Gemini API של Google דרך [פונקציה ב־Vercel](api/ai.js) · גופנים [Suez One](https://fonts.google.com/specimen/Suez+One) ו־[Assistant](https://fonts.google.com/specimen/Assistant) (SIL OFL) · העיצוב מבוסס על [Nestly](https://github.com/NoyaAdivi/nestly)
 </details>
 
 <div dir="rtl">

@@ -168,13 +168,11 @@
     $('.topbar').innerHTML = `<button class="brand" data-go="${V[0].id}" aria-label="${A.name}, ${L('מעבר לדף הבית', 'go to home')}">
         <span class="logo-wrap"><img src="logo.svg" alt="" width="44" height="44" class="logo"></span>
         <span class="brand-txt"><b>${A.name}</b><small id="home-name">${L(...A.sub)}</small></span></button>
-      <nav class="topnav" id="topnav" aria-label="${L('ניווט ראשי', 'Main navigation')}">${V.map(v => `<button class="tnav" data-go="${v.id}"><span aria-hidden="true">${v.icon}</span>${L(v.he, v.en)}<em class="tb" data-tb="${v.id}" hidden></em></button>`).join('')}</nav>
-      <div class="top-actions">
-        <button class="top-add" id="top-add" type="button" data-act="fab" hidden><span aria-hidden="true">➕</span><b></b></button>
+      <nav class="topnav" id="topnav" aria-label="${L('ניווט ראשי', 'Main navigation')}">${V.map(v => `<button class="tnav" data-go="${v.id}"><span class="tn-ico" aria-hidden="true">${v.icon}</span><span class="tn-t">${L(v.he, v.en)}</span><em class="tb" data-tb="${v.id}" hidden></em></button>`).join('')}</nav>
+      <div class="rail-foot">
+        <button class="top-add" id="top-add" type="button" data-act="fab" hidden><span aria-hidden="true">＋</span><b></b></button>
         <span class="sync" id="sync" role="status" aria-live="polite"><i></i><span></span></span>
-        <button class="icon-btn lang-btn" type="button" data-act="lang" aria-label="${L('Switch to English', 'מעבר לעברית')}" lang="${L('en', 'he')}"><b>${L('EN', 'עב')}</b></button>
-        <button class="icon-btn" type="button" data-act="help" aria-label="${L('איך זה עובד', 'How it works')}">💡</button>
-        <button class="icon-btn theme-btn" type="button" data-nk-theme aria-label="${dark ? L('מצב בהיר', 'Light mode') : L('מצב כהה', 'Dark mode')}" aria-pressed="${dark}"><span data-nk-icon>${dark ? '☀️' : '🌙'}</span></button>
+        <button class="cfg-btn" type="button" data-act="settings" aria-label="${L('הגדרות ועזרה', 'Settings and help')}"><span class="cfg-i" aria-hidden="true">⚙️</span><span class="cfg-t">${L('הגדרות ועזרה', 'Settings & help')}</span></button>
       </div>`;
     $('#tabbar').innerHTML = `<span class="tab-pill" aria-hidden="true"></span>${V.map(v => `<button class="tab" data-go="${v.id}"><span class="ico" aria-hidden="true">${v.icon}</span><span>${L(v.he, v.en)}</span><em class="badge" data-badge="${v.id}" hidden></em></button>`).join('')}`;
     $('#tabbar').setAttribute('aria-label', L('ניווט ראשי', 'Main navigation'));
@@ -192,6 +190,19 @@
     $('.sheet-card .x').setAttribute('aria-label', L('סגירה', 'Close'));
     document.title = L(...A.title);
     const m = $('meta[name="description"]'); if (m) m.content = L(...A.desc);
+  }
+  /* one quiet settings sheet instead of a row of small buttons in the menu */
+  function settingsSheet() {
+    const dark = root.getAttribute('data-theme') === 'dark';
+    const st = { local: L('נשמר רק במכשיר הזה', 'Saved on this device only'), ok: L('מחובר', 'Online'), live: L('נתונים חיים', 'Live data'), demo: L('מצב הדגמה', 'Demo mode'), off: L('אין חיבור לרשת', 'Offline') }[syncState] || syncState;
+    sheet(() => `<h2 id="sheet-title" tabindex="-1">⚙️ ${L('הגדרות ועזרה', 'Settings & help')}</h2>
+      <div class="cfg-list">
+        <button class="cfg-row" type="button" data-act="lang" lang="${L('en', 'he')}"><span class="cfg-ri" aria-hidden="true">🌐</span><span class="cfg-rt"><b>${L('English', 'עברית')}</b><small>${L('Switch the site to English', 'מעבר לעברית')}</small></span></button>
+        <button class="cfg-row" type="button" data-nk-theme aria-label="${L('מצב בהיר או כהה', 'Light or dark mode')}"><span class="cfg-ri" aria-hidden="true" data-nk-icon>${dark ? '☀️' : '🌙'}</span><span class="cfg-rt"><b>${L('מצב בהיר או כהה', 'Light or dark mode')}</b><small>${L('מחליף את צבעי האתר', 'Changes the site colors')}</small></span></button>
+        <button class="cfg-row" type="button" data-act="help"><span class="cfg-ri" aria-hidden="true">💡</span><span class="cfg-rt"><b>${L('איך זה עובד', 'How it works')}</b><small>${L('מדריך קצר בשלושה צעדים', 'A short guide')}</small></span></button>
+        <button class="cfg-row" type="button" data-act="to-faq"><span class="cfg-ri" aria-hidden="true">❓</span><span class="cfg-rt"><b>${L('שאלות נפוצות', 'FAQ')}</b><small>${L('תשובות לשאלות שחוזרות', 'Answers to common questions')}</small></span></button>
+      </div>
+      <p class="cfg-status"><i class="${syncState === 'ok' || syncState === 'live' ? 'ok' : ''}"></i>${st}</p>`);
   }
   function setLang(l, first) {
     root.lang = l; root.dir = l === 'en' ? 'ltr' : 'rtl';
@@ -219,7 +230,8 @@
     if (saved) return;
     const sz = t.offsetWidth || 56, mob = innerWidth < 880;
     t.style.top = Math.max(80, innerHeight - sz - (mob ? 98 : 24)) + 'px';
-    t.style.left = (EN() ? 16 : innerWidth - sz - 16) + 'px';
+    const rail = mob ? 0 : ($('.topbar') || {}).offsetWidth || 0;
+    t.style.left = (EN() ? 16 + rail : innerWidth - sz - 16 - rail) + 'px';
   }
   addEventListener('load', () => setTimeout(placeKit, 60));
   addEventListener('resize', () => setTimeout(placeKit, 60));
@@ -257,7 +269,6 @@
   }
   addEventListener('resize', movePill);
   addEventListener('popstate', () => { const h = location.hash.slice(1); if (LEGAL[h]) return legalSheet(h); go(h || V[0].id, false); });
-  addEventListener('scroll', () => $('.topbar').classList.toggle('scrolled', scrollY > 8), { passive: true });
   /* swipe between the main pages on a phone */
   (() => {
     let sx = 0, sy = 0, ok = false;
@@ -272,7 +283,7 @@
 
   /* ---------- events ---------- */
   const ACTS = {
-    close: closeSheet, help: helpSheet, 'to-faq': faqSheet,
+    close: closeSheet, help: helpSheet, 'to-faq': faqSheet, settings: settingsSheet,
     top: () => scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }),
     lang: () => setLang(EN() ? 'he' : 'en'),
     legal: (a, e) => { e.preventDefault(); legalSheet(a.dataset.p); },

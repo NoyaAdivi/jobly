@@ -1,0 +1,97 @@
+/* =====================================================================
+   Jobly · "Paper planes" design
+   Fresh mint and butter: the current page in the menu is a file folder,
+   cards are folders with a tab, and in the greeting a paper plane flies
+   your application out and comes back with an interview. Planes also
+   drift quietly in the background. theme.js adds the scene.
+   ===================================================================== */
+:root{
+  --j-card:#ffffff; --j-ink:#13322b; --j-line:#d3eadf;
+  --j-mint:#d3f4e6; --j-mint-d:#187a5a; --j-butter:#fff0c2; --j-butter-d:#8d640e; --j-sky:#dfe9ff; --j-sky-d:#3a66c4; --j-peach:#ffe0d4; --j-peach-d:#b24a34;
+  --t-display:"Suez One","Assistant",Georgia,serif;
+  --nav-bg:#f4fcf8; --nav-ink:#13322b; --nav-muted:#567167; --nav-line:#d3eadf; --nav-on:#ffffff; --nav-on-ink:#13322b; --nav-hover:#e8f7f0;
+}
+html[data-theme="dark"]{
+  --j-card:#15302a; --j-ink:#ecfbf4; --j-line:#244239;
+  --j-mint:#174a3a; --j-mint-d:#7fe8bf; --j-butter:#3a3217; --j-butter-d:#f3cf6d; --j-sky:#1f2c4d; --j-sky-d:#a9c2ff; --j-peach:#432a24; --j-peach-d:#ffa58f;
+  --nav-bg:#0f201b; --nav-ink:#ecfbf4; --nav-muted:#9fc0b4; --nav-line:#22403a; --nav-on:#1a3a31; --nav-on-ink:#ecfbf4; --nav-hover:#152c25;
+}
+body{ background:linear-gradient(160deg,#eefaf4 0%,#f8fcf6 45%,#fff7e6 100%) fixed!important }
+html[data-theme="dark"] body{ background:linear-gradient(160deg,#0c1915 0%,#0f1c17 50%,#1c1910 100%) fixed!important }
+.bg{ background:none!important } .blobs,.spark,.floaty{ display:none!important }
+.t-bgfx{ position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden }
+.t-bgfx i{ position:absolute; font-style:normal; font-size:22px; opacity:.22; animation:j-fly 38s linear infinite }
+.t-bgfx i:nth-child(1){ top:18%; animation-delay:-4s } .t-bgfx i:nth-child(2){ top:58%; font-size:16px; animation-duration:46s; animation-delay:-26s } .t-bgfx i:nth-child(3){ top:82%; animation-duration:52s; animation-delay:-14s }
+@keyframes j-fly{ from{ left:105%; transform:translateY(0) rotate(-12deg) } 50%{ transform:translateY(-60px) rotate(-4deg) } to{ left:-8%; transform:translateY(0) rotate(-12deg) } }
+
+h1,h2,h3,.brand-txt b{ font-family:var(--t-display)!important; font-weight:400!important }
+
+/* the menu: the current page is a file folder with its tab */
+.tnav.on,.tab.on{ position:relative; background:var(--nav-on)!important; border:2px solid var(--j-line)!important; box-shadow:0 10px 18px -14px rgba(19,50,43,.45)!important; border-radius:4px 14px 14px 14px!important }
+[dir=rtl] .tnav.on,[dir=rtl] .tab.on{ border-radius:14px 4px 14px 14px!important }
+.tnav.on::before{ content:""; position:absolute; top:-8px; inset-inline-start:-2px; width:46%; height:10px; border-radius:8px 8px 0 0; background:var(--j-mint); border:2px solid var(--j-line); border-bottom:0 }
+.tnav.on .tn-ico{ filter:none }
+.tab.on{ border-width:1.5px!important }
+@media (min-width:880px){ .topnav{ gap:10px!important; padding-top:8px!important } }
+
+
+/* ---------- hero: the greeting beside its animated scene (added by theme.js) ---------- */
+.hello.t-hello{ display:grid; grid-template-columns:minmax(0,1fr); gap:6px; padding:22px!important; margin-top:14px; overflow:hidden; isolation:isolate }
+.hello.t-hello .hello-art,.hello.t-hello .mk-scene{ display:none!important }
+.hello.t-hello h1{ font-size:clamp(1.65rem,5.6vw,2.45rem)!important; line-height:1.15!important }
+.t-scene{ position:relative; height:176px; margin-top:6px; pointer-events:none }
+.t-scene svg{ width:100%; height:100%; display:block; overflow:visible }
+.t-scene text{ font-family:var(--t-display); }
+@media (min-width:880px){
+  .hello.t-hello{ grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); grid-template-areas:"d s" "h s" "p s"; column-gap:32px; align-items:center; padding:30px!important }
+  .hello.t-hello .date{ grid-area:d; justify-self:start } .hello.t-hello h1{ grid-area:h } .hello.t-hello .sub{ grid-area:p; align-self:start }
+  .t-scene{ grid-area:s; height:220px; margin:0 }
+}
+/* entrance: sections rise one after the other, only when you move to another screen */
+.t-enter .view > *{ animation:t-in .55s cubic-bezier(.2,.8,.3,1) both!important }
+.t-enter .view > :nth-child(2){ animation-delay:.07s!important } .t-enter .view > :nth-child(3){ animation-delay:.14s!important }
+.t-enter .view > :nth-child(4){ animation-delay:.21s!important } .t-enter .view > :nth-child(n+5){ animation-delay:.28s!important }
+@keyframes t-in{ from{ opacity:0; transform:translateY(18px) } to{ opacity:1; transform:none } }
+.t-enter .t-pop{ animation:t-pop .6s cubic-bezier(.34,1.56,.64,1) both .25s }
+@keyframes t-pop{ from{ opacity:0; transform:scale(.6) } }
+/* the shared shell's small hover jumps are off: buttons only press down a little */
+.btn:hover,.btn.soft:hover,.btn.primary:hover,.chip:hover,.link-btn:hover,.i-btn:hover,.set-row:hover,.stat:hover,.feat:hover{ transform:none!important }
+.btn:active,.chip:active,.i-btn:active{ transform:translateY(2px)!important }
+.btn.primary::after{ display:none!important }
+
+.hello.t-hello{ background:var(--j-card); border:2px solid var(--j-line); border-radius:4px 26px 26px 26px; box-shadow:0 18px 30px -24px rgba(19,50,43,.45); overflow:visible }
+[dir=rtl] .hello.t-hello{ border-radius:26px 4px 26px 26px }
+.hello.t-hello::before{ content:""; position:absolute; top:-14px; inset-inline-start:-2px; width:34%; height:16px; border-radius:12px 12px 0 0; background:var(--j-mint); border:2px solid var(--j-line); border-bottom:0 }
+.hello .date{ background:var(--j-butter)!important; color:var(--j-butter-d)!important }
+.j-plane{ offset-path:path("M40 168C80 60 160 40 190 96S290 150 318 52"); offset-rotate:auto; animation:j-plane 7s cubic-bezier(.45,0,.4,1) infinite }
+@keyframes j-plane{ 0%{ offset-distance:0%; opacity:0 } 6%{ opacity:1 } 62%{ offset-distance:100%; opacity:1 } 70%,100%{ offset-distance:100%; opacity:0 } }
+.j-trail{ stroke-dashoffset:0; animation:j-trail 7s linear infinite } @keyframes j-trail{ to{ stroke-dashoffset:-84 } }
+.j-burst{ transform-box:fill-box; transform-origin:center; animation:j-burst 7s ease infinite }
+@keyframes j-burst{ 0%,60%{ opacity:0; transform:scale(.3) } 68%{ opacity:1; transform:scale(1.12) } 72%,92%{ opacity:1; transform:scale(1) } 100%{ opacity:0 } }
+.j-cards{ transform:translate(178px,170px) }
+.jc{ animation:j-fan 7s ease-in-out infinite } .jc.c2{ animation-name:j-fan2 } .jc.c3{ animation-name:j-fan3 }
+@keyframes j-fan{ 0%,100%{ transform:rotate(0) } 50%{ transform:translate(-6px,-6px) rotate(-3deg) } }
+@keyframes j-fan2{ 0%,100%{ transform:rotate(5deg) translate(8px,-6px) } 50%{ transform:rotate(12deg) translate(24px,-10px) } }
+@keyframes j-fan3{ 0%,100%{ transform:rotate(-6deg) translate(-8px,-4px) } 50%{ transform:rotate(-14deg) translate(-26px,-6px) } }
+
+/* cards: folders with a tab, stats are badges */
+.card{ background:var(--j-card)!important; border:2px solid var(--j-line)!important; border-radius:22px!important; border-start-start-radius:4px!important; box-shadow:0 16px 28px -24px rgba(19,50,43,.5)!important; margin-top:24px!important; overflow:visible!important }
+.card::before{ content:""; position:absolute; top:-12px; inset-inline-start:-2px; width:30%; max-width:150px; height:14px; border-radius:10px 10px 0 0; background:var(--j-mint); border:2px solid var(--j-line); border-bottom:0 }
+.card:nth-of-type(3n+2)::before{ background:var(--j-butter) } .card:nth-of-type(3n+3)::before{ background:var(--j-sky) }
+.stat{ background:var(--j-card)!important; border:2px solid var(--j-line)!important; border-radius:24px!important; box-shadow:0 14px 26px -22px rgba(19,50,43,.45)!important }
+.stat .n{ color:var(--j-mint-d)!important; font-family:var(--t-display)!important }
+.stat:nth-child(2) .n{ color:var(--j-sky-d)!important } .stat:nth-child(3) .n{ color:var(--j-peach-d)!important }
+.ring .fg{ stroke:var(--j-mint-d)!important } .ring .bgc{ stroke:var(--j-mint)!important }
+.list .item{ background:var(--j-card)!important; border:1.5px solid var(--j-line)!important; border-radius:16px!important; box-shadow:none!important }
+.btn{ border-radius:14px!important }
+.btn.primary,.top-add{ background:var(--j-mint)!important; color:#0f5c44!important; border:2px solid color-mix(in srgb,var(--j-mint-d) 40%,transparent)!important; box-shadow:0 3px 0 color-mix(in srgb,var(--j-mint-d) 35%,transparent)!important }
+html[data-theme="dark"] .btn.primary{ color:#d4fff0!important }
+.btn.soft{ background:var(--j-card)!important; border:1.5px solid var(--j-line)!important; box-shadow:none!important }
+.chip[aria-pressed="true"]{ background:var(--j-butter)!important; color:var(--j-butter-d)!important; border-color:color-mix(in srgb,var(--j-butter-d) 35%,transparent)!important; box-shadow:none!important }
+.fab{ border-radius:18px!important; background:var(--j-mint)!important; color:#0f5c44!important; box-shadow:0 4px 0 color-mix(in srgb,var(--j-mint-d) 40%,transparent)!important }
+.page-h h1::after{ height:5px!important; background:linear-gradient(90deg,var(--j-mint-d),var(--j-sky-d))!important; border-radius:5px }
+.t-enter .card,.t-enter .stat{ animation-name:j-in!important } @keyframes j-in{ from{ opacity:0; transform:translateY(30px) rotate(1.5deg) scale(.97) } to{ opacity:1; transform:none } }
+
+/* ---------- calm modes ---------- */
+@media (prefers-reduced-motion:reduce){ .t-scene *,.t-bgfx *,.t-enter .view > *{ animation:none!important } }
+html.nk-still .t-scene *,html.nk-still .t-bgfx *,html.nk-still .t-enter .view > *{ animation:none!important }
