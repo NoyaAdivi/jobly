@@ -6,7 +6,7 @@
 
 const ALLOWED_ORIGINS = ['https://noyaadivi.github.io', 'http://localhost:5500', 'http://127.0.0.1:5500'];
 // "latest" follows Google's newest Flash model, so a model shutdown can't break the site again
-const MODELS = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []).concat(['gemini-flash-latest', 'gemini-flash-lite-latest']);
+const MODELS = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []).concat(['gemini-flash-lite-latest', 'gemini-flash-latest']); // Lite first: fast, so answers come in a few seconds
 const PER_IP_PER_DAY = Number(process.env.DAILY_LIMIT || 15);
 const KINDS = {
   cover: ['מכתב מקדים', 'cover letter'],
@@ -41,10 +41,13 @@ async function gemini(prompt, temperature) {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature, maxOutputTokens: 1200 } }),
-      signal: AbortSignal.timeout(25000)
+      signal: AbortSignal.timeout(40000)
     });
     if (r.status === 404) { last = new Error('model ' + model); continue; } // model gone, try the next one
-    if (!r.ok) throw Object.assign(new Error('gemini ' + r.status), { status: r.status });
+    if (!r.ok) {
+      const msg = await r.text().catch(() => '');
+      throw Object.assign(new Error(`gemini ${r.status} ${model}: ${msg.replace(/\s+/g, ' ').slice(0, 200)}`), { status: r.status });
+    }
     const j = await r.json();
     return (j.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('').trim();
   }
@@ -68,6 +71,7 @@ export default async function handler(req, res) {
     if (!text) return res.status(502).json({ error: 'empty' });
     return res.status(200).json({ text: text.replace(/[—–]/g, ',') });
   } catch (e) {
-    return res.status(e.status === 429 ? 429 : 502).json({ error: e.status === 429 ? 'busy' : 'failed' });
+    console.error(e.message);
+    return res.status(e.status === 429 ? 429 : 502).json({ error: e.status === 429 ? 'busy' : 'failed', detail: String(e.name === 'TimeoutError' ? 'timeout' : e.message).slice(0, 240) });
   }
 }
