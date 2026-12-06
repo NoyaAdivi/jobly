@@ -837,10 +837,10 @@ html[data-theme="dark"] .lang-btn b{ color:#eaf2ff }
 /* =========================================================
    The menu: always in the same place, never moves
    Phones: a fixed header with the logo and one settings button, and a fixed tab bar at the bottom.
-   Wide screens: a fixed side menu. Its size never depends on the page you are on.
+   Wide screens: a fixed top bar with the menu in its exact middle. Nothing in it changes size between pages.
    Each site colors it through the --nav-* variables in its own theme file.
    ========================================================= */
-:root{ --rail:252px; --head-h:64px;
+:root{ --head-h:64px;
   --nav-bg:var(--solid); --nav-ink:var(--ink); --nav-muted:var(--muted); --nav-line:var(--line);
   --nav-on:var(--sky-m); --nav-on-ink:var(--navy); --nav-hover:var(--sky-l); --nav-font:var(--font) }
 .topbar,.topbar *,.tabbar,.tabbar *{ animation:none!important }
@@ -870,34 +870,27 @@ body{ padding-top:calc(var(--head-h) + env(safe-area-inset-top)) }
 .tab .ico{ transform:none!important }
 @media (max-width:879px){ .toasts{ top:calc(var(--head-h) + 12px + env(safe-area-inset-top))!important } }
 @media (min-width:880px){
-  body{ padding-top:0; padding-inline-start:var(--rail) }
-  .topbar{ inset-inline:auto; inset-inline-start:0; bottom:0; width:var(--rail); height:auto; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:6px;
-    padding:22px 16px 18px!important; border-bottom:0!important; border-inline-end:1.5px solid var(--nav-line)!important; overflow-y:auto }
-  .brand{ padding:4px 6px 16px; margin-bottom:6px; border-bottom:1.5px dashed var(--nav-line) }
-  .brand-txt small{ white-space:normal }
-  .topnav{ display:flex!important; flex-direction:column; gap:4px; padding:0!important; background:none!important; border:0!important; box-shadow:none!important }
-  .tnav{ display:flex!important; align-items:center; gap:12px; width:100%; min-height:48px; padding:0 14px!important; border-radius:14px!important; font-size:1rem!important; font-weight:600!important;
-    color:var(--nav-muted)!important; background:transparent!important; box-shadow:none!important; text-align:start }
+  :root{ --head-h:76px }
+  /* three equal columns: logo, menu in the exact middle, settings. Nothing in the bar changes size between pages */
+  .topbar{ display:grid!important; grid-template-columns:1fr auto 1fr; align-items:center; padding:0 max(24px,calc(50% - 700px))!important }
+  .brand{ justify-self:start }
+  .topnav{ display:flex!important; gap:6px; padding:0!important; background:none!important; border:0!important; box-shadow:none!important }
+  .tnav{ display:flex!important; align-items:center; justify-content:center; gap:8px; width:124px; height:50px; padding:0 8px!important; border-radius:15px!important; font-size:.98rem!important; font-weight:600!important;
+    color:var(--nav-muted)!important; background:transparent!important; box-shadow:none!important; white-space:nowrap }
   .tnav:hover{ background:var(--nav-hover)!important; color:var(--nav-ink)!important }
   .tnav.on{ background:var(--nav-on)!important; color:var(--nav-on-ink)!important; font-weight:700!important }
-  .tn-ico{ width:26px; text-align:center; font-size:1.2rem }
-  .tn-t{ flex:1 }
-  .tnav .tb{ margin-inline-start:auto }
-  .rail-foot{ margin-top:auto; flex-direction:column; align-items:stretch; gap:8px; padding-top:14px }
-  .rail-foot .top-add{ display:flex!important; align-items:center; justify-content:center; gap:8px; min-height:48px; border-radius:14px; font:700 .98rem var(--nav-font); color:var(--nav-on-ink)!important;
-    background:var(--nav-on)!important; border:1.5px solid var(--nav-line)!important; box-shadow:none!important; animation:none!important }
-  .rail-foot .top-add[hidden]{ visibility:hidden }
-  .rail-foot .top-add:hover{ filter:brightness(.97) }
-  .rail-foot .sync{ display:flex!important; justify-content:center; background:transparent!important; border:0!important; color:var(--nav-muted) }
-  .rail-foot .sync span{ display:inline!important }
-  .cfg-btn{ width:100%; height:48px; justify-content:flex-start; padding:0 14px; gap:12px; font:600 1rem var(--nav-font); color:var(--nav-muted) }
+  .tn-ico{ font-size:1.15rem }
+  .tnav .tb{ position:absolute; top:4px; inset-inline-end:8px }
+  .tnav{ position:relative }
+  .rail-foot{ justify-self:end }
+  .cfg-btn{ width:auto; padding:0 16px; gap:8px; font:600 .95rem var(--nav-font); color:var(--nav-muted) }
   .cfg-btn:hover{ color:var(--nav-ink) }
-  .cfg-i{ width:26px; text-align:center }
   .cfg-t{ display:inline }
-  .tabbar,.fab{ display:none!important }
+  .tabbar{ display:none!important }
+  .fab:not([hidden]){ display:grid!important; place-items:center; bottom:28px!important; left:auto!important; right:auto!important; inset-inline-end:84px!important; width:58px; height:58px }
   .na-top{ inset-inline-end:24px!important }
-  .toasts{ inset-inline-start:calc(var(--rail) + 24px) }
 }
+@media (min-width:880px) and (max-width:1100px){ .brand-txt small{ display:none } .cfg-t{ display:none } .cfg-btn{ width:46px; padding:0; justify-content:center } }
 /* the settings sheet */
 .cfg-list{ display:grid; gap:10px; margin-top:14px }
 .cfg-row{ display:flex; align-items:center; gap:14px; width:100%; padding:12px 14px; border-radius:16px; text-align:start; background:var(--sky-l); border:1.5px solid var(--line); color:var(--ink) }

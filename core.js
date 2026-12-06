@@ -230,8 +230,7 @@
     if (saved) return;
     const sz = t.offsetWidth || 56, mob = innerWidth < 880;
     t.style.top = Math.max(80, innerHeight - sz - (mob ? 98 : 24)) + 'px';
-    const rail = mob ? 0 : ($('.topbar') || {}).offsetWidth || 0;
-    t.style.left = (EN() ? 16 + rail : innerWidth - sz - 16 - rail) + 'px';
+    t.style.left = (EN() ? 16 : innerWidth - sz - 16) + 'px';
   }
   addEventListener('load', () => setTimeout(placeKit, 60));
   addEventListener('resize', () => setTimeout(placeKit, 60));

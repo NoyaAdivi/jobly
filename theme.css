@@ -32,7 +32,7 @@ h1,h2,h3,.brand-txt b{ font-family:var(--t-display)!important; font-weight:400!i
 .tnav.on::before{ content:""; position:absolute; top:-8px; inset-inline-start:-2px; width:46%; height:10px; border-radius:8px 8px 0 0; background:var(--j-mint); border:2px solid var(--j-line); border-bottom:0 }
 .tnav.on .tn-ico{ filter:none }
 .tab.on{ border-width:1.5px!important }
-@media (min-width:880px){ .topnav{ gap:10px!important; padding-top:8px!important } }
+@media (min-width:880px){ .tnav.on::before{ top:-7px } }
 
 
 /* ---------- hero: the greeting beside its animated scene (added by theme.js) ---------- */
