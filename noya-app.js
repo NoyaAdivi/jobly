@@ -25,7 +25,7 @@
 
   var css = '' +
     '.na-faq{max-width:860px;margin:72px auto 40px;padding:0 20px;font-family:Rubik,system-ui,sans-serif;color:inherit}' +
-    '.na-faq .na-eye{display:inline-block;font:700 .78rem Rubik,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#3A7FC0;background:#E6F2FD;padding:.35em .9em;border-radius:999px}' +
+    '.na-faq .na-eye{display:inline-block;font:700 .78rem Rubik,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2C6AA8;background:#E6F2FD;padding:.35em .9em;border-radius:999px}' +
     '.na-faq h2{font:700 clamp(1.7rem,4vw,2.4rem)/1.15 Fredoka,Rubik,system-ui,sans-serif;margin:.4em 0 .2em;background:linear-gradient(90deg,#1B2D5C,#7FD4B8);-webkit-background-clip:text;background-clip:text;color:transparent}' +
     '.na-faq .na-sub{margin:0 0 22px;opacity:.75}' +
     '.na-head{text-align:center}' +
@@ -53,7 +53,7 @@
     '.na-item.open .na-a{grid-template-rows:1fr}' +
     '.na-a>div{overflow:hidden}.na-a p{margin:0;padding:0 20px 20px 66px;line-height:1.7;opacity:.85}' +
     '[dir=rtl] .na-a p,.na-faq[dir=rtl] .na-a p{padding:0 66px 20px 20px}' +
-    '.na-tag{display:inline-block;margin-inline-start:8px;font-size:.72rem;font-weight:700;color:#3A7FC0;background:#E6F2FD;border-radius:999px;padding:.15em .6em;vertical-align:middle}' +
+    '.na-tag{display:inline-block;margin-inline-start:8px;font-size:.72rem;font-weight:700;color:#2C6AA8;background:#E6F2FD;border-radius:999px;padding:.15em .6em;vertical-align:middle}' +
     '.na-empty{text-align:center;padding:26px;opacity:.7}' +
     '.na-more{text-align:center;margin-top:20px}' +
     '.na-more a{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:#1B2D5C;text-decoration:none;padding:10px 18px;border-radius:999px;background:#E6F2FD;transition:transform .2s}' +
