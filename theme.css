@@ -92,6 +92,13 @@ html[data-theme="dark"] .btn.primary{ color:#d4fff0!important }
 .page-h h1::after{ height:5px!important; background:linear-gradient(90deg,var(--j-mint-d),var(--j-sky-d))!important; border-radius:5px }
 .t-enter .card,.t-enter .stat{ animation-name:j-in!important } @keyframes j-in{ from{ opacity:0; transform:translateY(30px) rotate(1.5deg) scale(.97) } to{ opacity:1; transform:none } }
 
+/* ---------- fonts: soft and round on every site (Varela Round for titles, Rubik for text) ---------- */
+:root{ --font:"Rubik",system-ui,sans-serif; --head:"Varela Round","Rubik",system-ui,sans-serif; --t-display:"Varela Round","Rubik",system-ui,sans-serif; --nav-font:"Rubik",system-ui,sans-serif;
+  --k-mono:"Rubik",system-ui,sans-serif; --m-hand:"Varela Round","Rubik",system-ui,sans-serif }
+body,button,input,select,textarea{ font-family:"Rubik",system-ui,sans-serif }
+h1,h2,h3,.brand-txt b,.stat .n,.big-n,.ring b,.t-scene text,.o-hand,.m-hand,.pill{ font-family:"Varela Round","Rubik",system-ui,sans-serif!important; font-weight:400!important; letter-spacing:0!important }
+.stat .n,.big-n,.ring b{ font-variant-numeric:tabular-nums }
+
 /* ---------- calm modes ---------- */
 @media (prefers-reduced-motion:reduce){ .t-scene *,.t-bgfx *,.t-enter .view > *{ animation:none!important } }
 html.nk-still .t-scene *,html.nk-still .t-bgfx *,html.nk-still .t-enter .view > *{ animation:none!important }

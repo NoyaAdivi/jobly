@@ -184,7 +184,7 @@ jobly/
 <details>
 <summary><b>🙏 Credits</b></summary>
 
-Google Gemini API through a [Vercel function](api/ai.js) · Fonts [Suez One](https://fonts.google.com/specimen/Suez+One) and [Assistant](https://fonts.google.com/specimen/Assistant) (SIL OFL) · Design based on [Nestly](https://github.com/NoyaAdivi/nestly)
+Google Gemini API through a [Vercel function](api/ai.js) · Fonts [Rubik](https://fonts.google.com/specimen/Rubik) and [Varela Round](https://fonts.google.com/specimen/Varela+Round) (SIL OFL) · Design based on [Nestly](https://github.com/NoyaAdivi/nestly)
 </details>
 
 <div>

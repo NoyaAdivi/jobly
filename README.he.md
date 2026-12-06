@@ -184,7 +184,7 @@ jobly/
 <details dir="rtl">
 <summary><b>🙏 קרדיטים</b></summary>
 
-Gemini API של Google דרך [פונקציה ב־Vercel](api/ai.js) · גופנים [Suez One](https://fonts.google.com/specimen/Suez+One) ו־[Assistant](https://fonts.google.com/specimen/Assistant) (SIL OFL) · העיצוב מבוסס על [Nestly](https://github.com/NoyaAdivi/nestly)
+Gemini API של Google דרך [פונקציה ב־Vercel](api/ai.js) · גופנים [Rubik](https://fonts.google.com/specimen/Rubik) ו־[Varela Round](https://fonts.google.com/specimen/Varela+Round) (SIL OFL) · העיצוב מבוסס על [Nestly](https://github.com/NoyaAdivi/nestly)
 </details>
 
 <div dir="rtl">
