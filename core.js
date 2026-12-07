@@ -172,7 +172,10 @@
       <div class="rail-foot">
         <button class="top-add" id="top-add" type="button" data-act="fab" hidden><span aria-hidden="true">＋</span><b></b></button>
         <span class="sync" id="sync" role="status" aria-live="polite"><i></i><span></span></span>
-        <button class="cfg-btn" type="button" data-act="settings" aria-label="${L('הגדרות ועזרה', 'Settings and help')}"><span class="cfg-i" aria-hidden="true">⚙️</span><span class="cfg-t">${L('הגדרות ועזרה', 'Settings & help')}</span></button>
+        <button class="cfg-btn" type="button" data-act="lang" lang="${L('en', 'he')}" aria-label="${L('Switch to English', 'מעבר לעברית')}"><span class="cfg-i" aria-hidden="true">🌐</span><span class="cfg-t">${L('English', 'עברית')}</span></button>
+        <button class="cfg-btn io" type="button" data-nk-theme aria-label="${L('מצב בהיר או כהה', 'Light or dark mode')}" title="${L('מצב בהיר או כהה', 'Light or dark mode')}"><span class="cfg-i" aria-hidden="true" data-nk-icon>${dark ? '☀️' : '🌙'}</span></button>
+        <button class="cfg-btn io" type="button" data-act="help" aria-label="${L('איך זה עובד', 'How it works')}" title="${L('איך זה עובד', 'How it works')}"><span class="cfg-i" aria-hidden="true">💡</span></button>
+        <button class="cfg-btn io" type="button" data-act="to-faq" aria-label="${L('שאלות נפוצות', 'FAQ')}" title="${L('שאלות נפוצות', 'FAQ')}"><span class="cfg-i" aria-hidden="true">❓</span></button>
       </div>`;
     $('#tabbar').innerHTML = `<span class="tab-pill" aria-hidden="true"></span>${V.map(v => `<button class="tab" data-go="${v.id}"><span class="ico" aria-hidden="true">${v.icon}</span><span>${L(v.he, v.en)}</span><em class="badge" data-badge="${v.id}" hidden></em></button>`).join('')}`;
     $('#tabbar').setAttribute('aria-label', L('ניווט ראשי', 'Main navigation'));

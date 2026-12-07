@@ -97,7 +97,7 @@
         <li><a href="noya-kit.js"><b>A draggable accessibility button</b></a></li>
         <li><b>Dark mode</b>, Hebrew and English</li>
         <li>Its own <a href="theme.css"><b>paper planes design</b></a>: folder cards with tabs, a menu where the current page is a file folder, and a paper plane that flies your application out and comes back with an interview</li>
-        <li>A <b>fixed menu</b> that stays in the same place on every page, with one settings button for language, dark mode and help</li>
+        <li>A <b>fixed menu</b> that stays in the same place on every page, with plain buttons for language, dark mode, help and FAQ</li>
         <li><a href="faq.js"><b>A searchable FAQ</b></a></li>
       </ul>
     </td>

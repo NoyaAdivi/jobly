@@ -899,3 +899,8 @@ body{ padding-top:calc(var(--head-h) + env(safe-area-inset-top)) }
 .cfg-rt{ display:flex; flex-direction:column; gap:2px } .cfg-rt b{ font-size:1rem } .cfg-rt small{ color:var(--muted); font-size:.84rem }
 .cfg-status{ display:flex; align-items:center; gap:8px; margin:16px 2px 2px; color:var(--muted); font-size:.88rem }
 .cfg-status i{ width:9px; height:9px; border-radius:50%; background:#b4c2d8 } .cfg-status i.ok{ background:var(--mint-d) }
+
+/* plain buttons in the top bar: language, light or dark, help, FAQ */
+.rail-foot{ gap:6px }
+.cfg-btn.io{ width:44px!important; padding:0!important; justify-content:center }
+@media (max-width:879px){ .rail-foot .cfg-btn{ width:40px; height:40px } .rail-foot .cfg-btn[data-act=lang] .cfg-t{ display:none } }
