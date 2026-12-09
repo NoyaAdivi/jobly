@@ -102,3 +102,7 @@ h1,h2,h3,.brand-txt b,.stat .n,.big-n,.ring b,.t-scene text,.o-hand,.m-hand,.pil
 /* ---------- calm modes ---------- */
 @media (prefers-reduced-motion:reduce){ .t-scene *,.t-bgfx *,.t-enter .view > *{ animation:none!important } }
 html.nk-still .t-scene *,html.nk-still .t-bgfx *,html.nk-still .t-enter .view > *{ animation:none!important }
+
+/* accessibility button: soft pastel in this site's own colors */
+.nk-tab{background:linear-gradient(135deg,#BDEFD9,#FBE6B0)!important;color:#3A3345!important;border-color:#fff!important;box-shadow:0 10px 24px rgba(58,51,69,.16)!important}
+html[data-theme="dark"] body .nk-tab{background:linear-gradient(135deg,#BDEFD9,#FBE6B0)!important;color:#3A3345!important;border-color:rgba(255,255,255,.55)!important;filter:brightness(.9)}
