@@ -43,3 +43,7 @@ html.has-nbar{ scroll-padding-top:calc(var(--nb-h) + 12px) }
 .nbar .nb-links a.on{ background:color-mix(in srgb,var(--nb-acc) 24%,var(--nb-bg)); color:color-mix(in srgb,var(--nb-acc) 65%,#000) }
 html[data-theme="dark"] .nbar .nb-links a.on,html.dark .nbar .nb-links a.on,body.dark .nbar .nb-links a.on{ background:color-mix(in srgb,var(--nb-acc) 30%,var(--nb-bg)); color:var(--nb-ink) }
 @media (max-width:899px){ .nbar .nb-links{ gap:5px } }
+
+/* Logo without a white box (Dec 2026) */
+.logo-wrap,.foot-logo,.hero-logo,.onb .hero-logo,.brand .logo,.nbar .nb-brand img{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.logo-wrap::after{display:none!important}
