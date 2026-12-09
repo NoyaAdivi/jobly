@@ -109,3 +109,24 @@ html[data-theme="dark"] body .nk-tab{background:#BDEFD9!important;color:#3A3345!
 
 /* polish: soft single-color buttons and readable text */
 .na-chip[aria-pressed=true]{background:#BDEFD9!important;color:#3A3345!important;border-color:transparent!important;box-shadow:0 6px 16px rgba(58,51,69,.12)!important}
+
+/* ===== Jobly signature: folders on a desk ===== */
+body .hello.t-hello{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important;grid-template-areas:"s d" "s h" "s p"!important}
+body .stats{grid-template-columns:repeat(3,1fr)!important;gap:18px!important;padding-top:6px}
+body .stats > .stat{grid-row:auto!important;grid-column:auto!important;border-radius:6px 22px 22px 22px!important;rotate:-1.2deg;transition:rotate .35s,translate .35s}
+body .stats > .stat:nth-child(2){rotate:1deg} body .stats > .stat:nth-child(3){rotate:-.6deg}
+body .stats > .stat:hover{rotate:0deg;translate:0 -4px}
+body .card{border-radius:6px 24px 24px 24px!important}
+#faq .na-item{border-radius:6px 20px 20px 20px!important}
+#faq .na-item:nth-child(odd){margin-inline-start:14px}
+
+@media (max-width:640px){
+ body .stats{grid-template-columns:1fr 1fr!important}
+ body .stats > .ring-card{grid-column:1/-1!important}
+}
+@media (max-width:720px){
+ body .hello.t-hello,body .hello{grid-template-columns:1fr!important;grid-template-areas:"d" "h" "p" "s"!important;max-width:none}
+}
+/* polish 2 */
+html:not([data-theme="dark"]) .na-eye,html:not([data-theme="dark"]) .na-tag{color:#1F7A5A!important}
+.to-top,.na-top{background:#D3F4E6!important;color:#1F7A5A!important;border-color:transparent!important}
