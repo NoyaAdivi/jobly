@@ -64,3 +64,13 @@ html[data-theme="dark"] .nbar .nb-links a.on,html.dark .nbar .nb-links a.on,body
 .site-foot .foot-card svg{width:14px!important;height:14px!important}
 @media (max-width:640px){.site-foot .foot-card{gap:6px 12px;font-size:12px!important}}
 .site-foot .foot-links a[href*="noya-website"]{display:none!important}
+
+/* signature animation for this site: a flowing pastel menu pill and a little traveller on the bar line */
+.nbar{--nb-g1:#D3F4E6;--nb-g2:#FBE6B0;--nb-g3:#E1EBFF;overflow:visible}
+html[data-theme="dark"] .nbar,html.dark .nbar,body.dark .nbar{--nb-g1:color-mix(in srgb,#D3F4E6 38%,var(--nb-bg));--nb-g2:color-mix(in srgb,#FBE6B0 38%,var(--nb-bg));--nb-g3:color-mix(in srgb,#E1EBFF 38%,var(--nb-bg))}
+.nbar .nb-links a.on{background:linear-gradient(90deg,var(--nb-g1),var(--nb-g2),var(--nb-g3),var(--nb-g1))!important;background-size:300% 100%!important;animation:nbFlow 7s linear infinite!important}
+.nbar .nb-brand b{background:linear-gradient(90deg,var(--nb-acc),color-mix(in srgb,var(--nb-acc) 55%,#e88aa8),var(--nb-acc));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:nbFlow 6s linear infinite!important}
+.nbar::after{content:"💼";position:absolute;bottom:1px;right:-40px;font-size:15px;line-height:1;pointer-events:none;opacity:.9;animation:nbTrip 21s linear infinite;will-change:transform}
+@keyframes nbFlow{to{background-position:300% 0}}
+@keyframes nbTrip{0%{transform:translateX(0)}100%{transform:translateX(calc(-100vw - 60px))}}
+@media (prefers-reduced-motion:reduce){.nbar .nb-links a.on,.nbar .nb-brand b{animation:none!important}.nbar::after{display:none}}
