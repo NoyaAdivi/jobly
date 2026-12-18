@@ -106,3 +106,10 @@ html[data-theme="dark"] .nbar,html.dark .nbar,body.dark .nbar{--nb-g1:color-mix(
 .nf-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .nf-b{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;background:color-mix(in srgb,var(--nb-acc,#6f63d0) 12%,var(--nb-bg,#fff));color:inherit!important;text-decoration:none!important;font-weight:600;font-size:14px}
 .nf-up{font-size:12px;opacity:.6;margin:10px 0 0}
+
+/* footer clear of floating buttons on phones */
+@media (max-width:640px){.nf-in{padding-inline:64px!important}.nf-a{flex-wrap:wrap!important;max-width:100%;row-gap:6px}.nf-legal{flex-wrap:wrap;justify-content:center}}
+/* bigger footer text */
+.nf-legal{font-size:15px!important}.nf-by{font-size:14px!important}.nf-brand{font-size:17px!important}.nf-b{font-size:15px!important}.nf-dc{font-size:16px!important}
+/* readable small labels */
+.na-tag{font-size:13px!important}.na-chip small{font-size:12.5px!important}
