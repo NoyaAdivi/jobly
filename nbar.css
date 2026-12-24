@@ -113,3 +113,5 @@ html[data-theme="dark"] .nbar,html.dark .nbar,body.dark .nbar{--nb-g1:color-mix(
 .nf-legal{font-size:15px!important}.nf-by{font-size:14px!important}.nf-brand{font-size:17px!important}.nf-b{font-size:15px!important}.nf-dc{font-size:16px!important}
 /* readable small labels */
 .na-tag{font-size:13px!important}.na-chip small{font-size:12.5px!important}
+/* comfortable tap size for the footer links */
+.nf-legal a,.nf-pill{display:inline-flex;align-items:center;min-height:26px}

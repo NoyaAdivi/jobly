@@ -68,7 +68,7 @@
     links.setAttribute('aria-label', EN() ? 'Main navigation' : 'ניווט ראשי');
     const lt = EN() ? 'עברית' : 'English'; if (langB.textContent !== lt) langB.textContent = lt;
     langB.setAttribute('lang', EN() ? 'he' : 'en'); langB.setAttribute('data-short', EN() ? 'עב' : 'EN');
-    langB.setAttribute('aria-label', EN() ? 'מעבר לעברית' : 'Switch to English');
+    langB.setAttribute('aria-label', EN() ? 'עברית · מעבר לעברית' : 'Switch to English');
     const d = DARK(), ti = d ? '☀️' : '🌙'; if (themeB.textContent !== ti) themeB.textContent = ti;
     themeB.setAttribute('aria-label', EN() ? (d ? 'Light mode' : 'Dark mode') : (d ? 'מצב בהיר' : 'מצב כהה'));
     $$('[data-x]', bar).forEach(x => {
@@ -127,7 +127,7 @@ window.__NF={"repo": "https://github.com/NoyaAdivi/jobly"};
     if (bar) { NF.name = name; NF.logo = logo; }
     var f = host.querySelector('.nfoot') || d.createElement('div');
     f.className = 'nfoot';
-    f.innerHTML = '<div class="nf-in"><div class="nf-a"><a class="nf-brand" href="#top" aria-label="' + L('חזרה לראש העמוד', 'Back to top') + '"><img src="' + logo + '" alt="" width="26" height="26"><span>' + name + '</span></a>' +
+    f.innerHTML = '<div class="nf-in"><div class="nf-a"><a class="nf-brand" href="#top" aria-label="' + name.replace(/<[^>]+>/g, '') + ' · ' + L('חזרה לראש העמוד', 'Back to top') + '"><img src="' + logo + '" alt="" width="26" height="26"><span>' + name + '</span></a>' +
       '<span class="nf-by">' + L('נבנה על ידי', 'Built by') + ' <a class="nf-pill" href="https://www.linkedin.com/in/noya-adivi/" target="_blank" rel="noopener">' + IN + '<span>' + L('נויה אדיבי', 'Noya Adivi') + '</span></a></span></div>' +
       '<nav class="nf-legal" aria-label="' + L('נגישות ומידע', 'Accessibility and info') + '">' + LINKS.map(function (x) { return '<a href="#' + x[0] + '" data-nf="' + x[0] + '">' + x[1] + ' ' + L(x[2], x[3]) + '</a>'; }).join('') + '</nav>' +
       '<div class="nf-soc"><a class="nf-ic" href="' + NF.repo + '" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">' + GH + '</a><a class="nf-ic" href="https://noyaadivi.github.io/noya-website/" target="_blank" rel="noopener" aria-label="' + L('תיק העבודות שלי', 'My portfolio') + '" title="' + L('תיק העבודות שלי', 'My portfolio') + '">' + WEB + '</a></div></div>';
