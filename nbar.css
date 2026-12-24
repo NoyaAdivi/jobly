@@ -2,7 +2,7 @@
 :root{ --nb-h:69px; --nb-bg:#fff; --nb-ink:#17283a; --nb-line:#d3eadf; --nb-soft:#eaf8f1; --nb-acc:#187a5a }
 html[data-theme="dark"],html.dark,body.dark,body[data-theme="dark"]{ --nb-bg:#1b2130; --nb-ink:#eef1f8; --nb-line:#2e3648; --nb-soft:#283043; --nb-acc:#8fdcbf }
 .topbar,#tabbar,.tabbar{ display:none!important }
-html.has-nbar body{ padding-top:var(--nb-h)!important }
+body{ padding-top:var(--nb-h)!important } /* the room for the bar is there from the first paint, so nothing jumps */
 html.has-nbar{ scroll-padding-top:calc(var(--nb-h) + 12px) }
 .nbar{ position:fixed!important; top:0; left:0; right:0; z-index:1000; height:var(--nb-h); background:var(--nb-bg); border-bottom:1px solid var(--nb-line); color:var(--nb-ink); font-family:"Rubik",system-ui,sans-serif; transform:none!important; animation:none!important; transition:none!important }
 .nbar *{ animation:none!important; box-sizing:border-box }

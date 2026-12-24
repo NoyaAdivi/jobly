@@ -36,8 +36,8 @@
       later();
     });
     sync();
-    new MutationObserver(later).observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true, attributeFilter: ['class', 'hidden', 'aria-current', 'lang', 'data-theme'] });
-    new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-theme', 'class'] });
+    new MutationObserver(onMutate).observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true, attributeFilter: ['class', 'hidden', 'aria-current', 'lang', 'data-theme', 'aria-label', 'aria-pressed', 'title'] });
+    new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-theme', 'data-bs-theme', 'class'] });
     addEventListener('scroll', later, { passive: true });
     addEventListener('hashchange', later);
   }
@@ -53,6 +53,10 @@
     return cur;
   }
 
+  // write only what really changed, and ignore the bar's own changes, so it rests when nothing happens
+  function put(el, k, v) { if (el.getAttribute(k) !== v) v === null ? el.removeAttribute(k) : el.setAttribute(k, v); }
+  function onMutate(list) { if (list.some(m => !bar.contains(m.target))) later(); }
+
   function sync() {
     if (!bar) return;
     const now = $$(C.items).filter(visible);
@@ -63,21 +67,21 @@
     $$('a', links).forEach((a, i) => {
       const t = label(srcs[i]); if (a.textContent !== t) a.textContent = t;
       const on = anyOn ? isOn(srcs[i]) : i === sp;
-      a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+      a.classList.toggle('on', on); put(a, 'aria-current', on ? 'page' : null);
     });
-    links.setAttribute('aria-label', EN() ? 'Main navigation' : 'ניווט ראשי');
+    put(links, 'aria-label', EN() ? 'Main navigation' : 'ניווט ראשי');
     const lt = EN() ? 'עברית' : 'English'; if (langB.textContent !== lt) langB.textContent = lt;
-    langB.setAttribute('lang', EN() ? 'he' : 'en'); langB.setAttribute('data-short', EN() ? 'עב' : 'EN');
-    langB.setAttribute('aria-label', EN() ? 'עברית · מעבר לעברית' : 'Switch to English');
+    put(langB, 'lang', EN() ? 'he' : 'en'); put(langB, 'data-short', EN() ? 'עב' : 'EN');
+    put(langB, 'aria-label', EN() ? 'עברית · מעבר לעברית' : 'Switch to English');
     const d = DARK(), ti = d ? '☀️' : '🌙'; if (themeB.textContent !== ti) themeB.textContent = ti;
-    themeB.setAttribute('aria-label', EN() ? (d ? 'Light mode' : 'Dark mode') : (d ? 'מצב בהיר' : 'מצב כהה'));
+    put(themeB, 'aria-label', EN() ? (d ? 'Light mode' : 'Dark mode') : (d ? 'מצב בהיר' : 'מצב כהה'));
     $$('[data-x]', bar).forEach(x => {
       const o = $(C.extra[+x.dataset.x]);
-      x.hidden = !o || o.hidden;
+      const hide = !o || o.hidden; if (x.hidden !== hide) x.hidden = hide;
       if (!o) return;
       const t = (o.textContent || '').trim(); if (x.textContent !== t) x.textContent = t;
-      const l = o.getAttribute('aria-label') || o.getAttribute('title') || ''; if (l) x.setAttribute('aria-label', l);
-      x.setAttribute('aria-pressed', o.getAttribute('aria-pressed') || 'false');
+      const l = o.getAttribute('aria-label') || o.getAttribute('title') || ''; if (l) put(x, 'aria-label', l);
+      put(x, 'aria-pressed', o.getAttribute('aria-pressed') || 'false');
     });
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', () => setTimeout(build)) : setTimeout(build);
