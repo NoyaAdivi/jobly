@@ -115,3 +115,15 @@ html[data-theme="dark"] .nbar,html.dark .nbar,body.dark .nbar{--nb-g1:color-mix(
 .na-tag{font-size:13px!important}.na-chip small{font-size:12.5px!important}
 /* comfortable tap size for the footer links */
 .nf-legal a,.nf-pill{display:inline-flex;align-items:center;min-height:26px}
+/* narrow phones: buttons never wrap to a second row, and nbar.js tightens the menu until it fits */
+@media (max-width:899px){
+  .nbar .nb-brand{ flex:1 1 0; overflow:hidden }
+  .nbar.nb-t1 .nb-links,.nbar.nb-t2 .nb-links{ gap:3px }
+  .nbar.nb-t1 .nb-links a{ padding:7px 5px }
+  .nbar.nb-t2 .nb-links a{ padding:8px 4px; font-size:.78rem }
+}
+@media (max-width:380px){
+  .nbar .nb-brand{ font-size:1.12rem; gap:7px } .nbar .nb-brand img{ width:34px; height:34px }
+  .nbar .nb-tools{ gap:4px } .nbar .nb-btn{ height:38px } .nbar .nb-ico{ width:38px } .nbar .nb-lang{ min-width:40px; padding:0 8px }
+}
+@media (max-width:340px){ .nbar .nb-brand{ font-size:1rem; gap:5px } .nbar .nb-brand img{ width:28px; height:28px } .nbar .nb-wrap{ padding-inline:10px } }

@@ -5,7 +5,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const EN = () => (document.documentElement.lang || '').toLowerCase().startsWith('en');
   const DARK = () => { const h = document.documentElement, b = document.body; return [h, b].some(e => e && (e.getAttribute('data-theme') === 'dark' || e.getAttribute('data-bs-theme') === 'dark' || /(^|\s)(dark|dark-mode|theme-dark)(\s|$)/.test(e.className))); };
-  let bar, links, langB, themeB, srcs = [], raf = 0;
+  let bar, links, langB, themeB, srcs = [], raf = 0, shown = null;
 
   function visible(el) { return !el.closest('[hidden]') && !el.hidden; }
   function label(el) { const t = el.querySelector('.tn-t, b, span:not([aria-hidden])'); const base = t && !t.closest('[aria-hidden="true"]') ? t : el; const parts = []; const w = document.createTreeWalker(base, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const s = n.textContent.trim(); if (s) parts.push(s); } return parts.join(' ').replace(/\s+/g, ' ').trim(); }
@@ -40,6 +40,8 @@
     new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'data-theme', 'data-bs-theme', 'class'] });
     addEventListener('scroll', later, { passive: true });
     addEventListener('hashchange', later);
+    addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   }
   function later() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; sync(); }); }
 
@@ -57,18 +59,34 @@
   function put(el, k, v) { if (el.getAttribute(k) !== v) v === null ? el.removeAttribute(k) : el.setAttribute(k, v); }
   function onMutate(list) { if (list.some(m => !bar.contains(m.target))) later(); }
 
+  // tighten the menu one step at a time until every item fits on the screen
+  function fit() {
+    bar.classList.remove('nb-t1', 'nb-t2');
+    for (const c of ['nb-t1', 'nb-t2']) { if (links.scrollWidth <= links.clientWidth + 1) return; bar.classList.remove('nb-t1'); bar.classList.add(c); }
+  }
+
+  // when the menu still has to scroll (tiny screens), keep the current page in view
+  function showCurrent() {
+    const a = $('a.on', links); if (a === shown) return; shown = a;
+    if (!a || links.scrollWidth <= links.clientWidth + 1) return;
+    const r = a.getBoundingClientRect(), l = links.getBoundingClientRect();
+    links.scrollBy({ left: (r.left + r.right - l.left - l.right) / 2 });
+  }
+
   function sync() {
     if (!bar) return;
     const now = $$(C.items).filter(visible);
     const same = now.length === srcs.length && now.every((n, i) => n === srcs[i]);
-    srcs = now;
+    srcs = now; let changed = !same;
     if (!same) links.innerHTML = srcs.map((s, i) => `<a href="${s.getAttribute('href') || '#'}" data-i="${i}"></a>`).join('');
     const anyOn = srcs.some(isOn), sp = anyOn ? -1 : spy();
     $$('a', links).forEach((a, i) => {
-      const t = label(srcs[i]); if (a.textContent !== t) a.textContent = t;
+      const t = label(srcs[i]); if (a.textContent !== t) { a.textContent = t; changed = true; }
       const on = anyOn ? isOn(srcs[i]) : i === sp;
       a.classList.toggle('on', on); put(a, 'aria-current', on ? 'page' : null);
     });
+    if (changed) fit();
+    showCurrent();
     put(links, 'aria-label', EN() ? 'Main navigation' : 'ניווט ראשי');
     const lt = EN() ? 'עברית' : 'English'; if (langB.textContent !== lt) langB.textContent = lt;
     put(langB, 'lang', EN() ? 'he' : 'en'); put(langB, 'data-short', EN() ? 'עב' : 'EN');
