@@ -25,6 +25,9 @@
   Jobly puts <b>a student's whole job hunt</b> in one place.<br>A ready search <b>on every big job site</b>, tracking for every application with a next step date,<br>and <b>professional texts</b> in one tap, with or without AI.
 </p>
 
+<!-- new -->
+<p align="center"><a href="https://noyaadivi.github.io/jobly/"><b>✨ New:</b></a> 🎤 Interview practice with timer and recording · 🎯 Ad to skills fit check · ✈️ Weekly goal · ⏩ One tap to the next stage</p>
+
 <table align="center">
   <tr>
     <td align="center" width="25%"><a href="jobs.js"><b>🔎 6 job sites</b></a><br><sub>a ready search in one tap</sub></td>

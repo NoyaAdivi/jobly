@@ -1,0 +1,39 @@
+/* play.css: the playful layer. A tappable scene, a soft light/dark switch and small layout fixes. */
+
+/* the footer rests at the bottom of the window, also on short pages */
+body > .nf-mount{ position:sticky; top:100vh }
+
+/* the scene in the greeting can be tapped */
+.t-scene,.sk-scene,.mk-scene{ position:relative }
+.pl-hit{ position:absolute!important; inset:0; z-index:3; width:100%; height:100%; margin:0; padding:0; border:0!important; background:none!important; box-shadow:none!important; cursor:pointer; pointer-events:auto; border-radius:22px; -webkit-tap-highlight-color:transparent }
+.pl-hit:focus-visible{ outline:3px solid currentColor; outline-offset:-3px }
+.pl-pop > svg,.pl-pop > .mk-cart{ animation:pl-pop .62s cubic-bezier(.34,1.5,.5,1) }
+@keyframes pl-pop{ 0%{ scale:1 } 28%{ scale:.93 1.05; } 58%{ scale:1.06 .97 } 100%{ scale:1 } }
+.pl-hint > svg{ animation:pl-hint 1s ease-in-out }
+@keyframes pl-hint{ 0%,100%{ rotate:0deg } 25%{ rotate:-2deg } 50%{ rotate:2deg } 75%{ rotate:-1deg } }
+#pl-stage{ position:fixed; inset:0; width:100vw; height:100vh; z-index:9990; pointer-events:none }
+
+/* numbers sit in the middle of their tile */
+body .stats > .stat:not(.ring-card){ align-items:center; justify-content:center; text-align:center; gap:6px }
+body .stats > .stat:not(.ring-card) .n{ font-size:clamp(1.7rem,3.4vw,2.35rem)!important; line-height:1.15 }
+body .stats > .stat:not(.ring-card) .l{ font-size:.95rem }
+body .stat::after{ display:none!important }
+
+/* two column home: every card keeps its own pin or tab, nothing slips to the next column */
+@media (min-width:880px){ body.view-home #dyn{ orphans:1; widows:1 } body.view-home #dyn > .card:not([style*="column-span"]){ display:inline-block; vertical-align:top; width:100%; margin-top:14px!important; margin-bottom:8px!important } }
+
+/* light and dark change in a growing circle, from the button outwards */
+::view-transition-old(root),::view-transition-new(root){ animation:none; mix-blend-mode:normal }
+::view-transition-new(root){ z-index:2 } ::view-transition-old(root){ z-index:1 }
+
+@media (prefers-reduced-motion:reduce){ .pl-pop > *,.pl-hint > *{ animation:none!important } }
+html.nk-still .pl-pop > *,html.nk-still .pl-hint > *{ animation:none!important }
+@media (max-width:879px){ .hello.t-hello .date{ justify-self:start } }
+
+/* long names wrap instead of being cut */
+.item .i-main .t-txt b{ white-space:normal; overflow-wrap:anywhere } .item .meta > span{ white-space:nowrap }
+.item .meta b{ display:inline!important }
+
+/* the round + button: above the footer icons on a computer, and readable in the dark */
+@media (min-width:880px){ .fab:not([hidden]){ bottom:92px!important } }
+html[data-theme="dark"] .fab{ color:#fff!important }

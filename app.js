@@ -8,9 +8,13 @@
   const AI_API = 'https://jobly-flax.vercel.app/api/ai';
   const KINDS = [['cover', '✉️', 'מכתב מקדים', 'Cover letter'], ['follow', '🔁', 'מעקב אחרי הגשה', 'Follow up'], ['thanks', '🙏', 'תודה אחרי ראיון', 'Thank you note'], ['recruiter', '💬', 'הודעה למגייס/ת', 'Message to a recruiter'], ['about', '🙋', 'קצת עליי', 'About me']];
   let apps = [], prof = {}, sFilter = 'all', role = 'dev', city = 0, kind = 'cover', draft = '', draftFor = '', busy = false;
+  let ad = '', fit = null, pg = 'all', pi = 0, flipped = false, known = {}, goal = 5, rec = null, recUrl = '', t0 = 0, tick = 0;
+  const P = () => window.JOBLY_PREP;
   const save = () => { K().store.set('apps', apps); K().store.set('prof', prof); };
   const st = k => ST.find(s => s[0] === k) || ST[0];
-  const today = () => new Date().toISOString().slice(0, 10);
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const today = () => iso(new Date());
+  const inDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
   const stLabel = k => K().L(st(k)[2], st(k)[3]);
 
   /* ---------- home ---------- */
@@ -22,11 +26,17 @@
       const pct = sent.length ? Math.round(inter.length / sent.length * 100) : 0;
       const next = apps.filter(a => a.next && !['offer', 'no'].includes(a.status)).sort((a, b) => a.next.localeCompare(b.next)).slice(0, 5);
       const filled = ['name', 'degree', 'skills', 'email'].filter(k => prof[k]).length;
+      const wk = new Date(); wk.setHours(0, 0, 0, 0); wk.setDate(wk.getDate() - wk.getDay());
+      const week = apps.filter(a => a.status !== 'saved' && (a.sentAt || a.created) >= +wk).length;
       return `<section class="hello"><p class="date">${new Date().toLocaleDateString(K().LOC(), { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1>${greet}${prof.name ? ', ' + esc(prof.name.split(' ')[0]) : ''} <span class="wave">🚀</span></h1><p class="sub">${L('המשרה הבאה שלך מתחילה בהגשה אחת', 'Your next job starts with one application')}</p><img src="logo.svg" alt="" class="hello-art" width="96" height="96"></section>
       <div class="stats"><button class="stat ring-card" data-go="tracker"><div class="ring" style="--p:${pct}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><b>${pct}%</b></div><span class="l">${L('מההגשות הגיעו לראיון', 'of applications got an interview')}</span></button>
         <button class="stat s-shop" data-go="tracker"><span class="n">📨 ${sent.length}</span><span class="l">${L('הגשות', 'Applications')}</span></button>
         <button class="stat s-pts" data-go="tracker"><span class="n">🎤 ${inter.length}</span><span class="l">${L('ראיונות והצעות', 'Interviews and offers')}</span></button></div>
+      <section class="card week"><div class="card-h"><h2>🎯 ${L('היעד השבועי', 'Weekly goal')}</h2><span class="qty" role="group" aria-label="${L('כמה הגשות בשבוע', 'Applications per week')}"><button class="i-btn sm" data-act="goal" data-d="-1" aria-label="${L('פחות', 'Less')}" ${goal <= 1 ? 'disabled' : ''}>−</button><b aria-live="polite">${goal}</b><button class="i-btn sm" data-act="goal" data-d="1" aria-label="${L('יותר', 'More')}" ${goal >= 12 ? 'disabled' : ''}>+</button></span></div>
+        <div class="planes" aria-hidden="true">${Array.from({ length: goal }, (_, i) => `<span class="${i < week ? 'on' : ''}" style="--i:${i}">✈️</span>`).join('')}</div>
+        <p class="muted" style="margin:8px 0 0">${week >= goal ? L('היעד הושג! השבוע הזה כבר שווה חגיגה 🎉', 'Goal reached! This week already deserves a party 🎉') : L(`נשלחו ${week} מתוך ${goal} השבוע. ${goal - week === 1 ? 'נשארה אחת' : `נשארו ${goal - week}`}`, `${week} of ${goal} sent this week, ${goal - week} to go`)}</p></section>
+      ${apps.length ? '' : `<section class="card"><div class="settings"><button class="set-row" data-act="demo"><span class="e">🧪</span><span><b>${L('לראות איך זה נראה מלא', 'See it filled in')}</b><small>${L('4 הגשות לדוגמה, נמחקות בלחיצה', '4 sample applications, removed in one tap')}</small></span><span>←</span></button></div></section>`}
       <section class="card"><div class="card-h"><h2>⏰ ${L('הצעדים הבאים', 'Next steps')}</h2><button class="link-btn" data-go="tracker">${L('למעקב', 'To the tracker')} ←</button></div>
         ${next.length ? `<ul class="list">${next.map(appRow).join('')}</ul>` : `<div class="empty"><span class="big">🗓️</span>${L('כשמוסיפים תאריך "צעד הבא" למועמדות, הוא יופיע כאן.', 'When you add a "next step" date to an application, it shows up here.')}</div>`}</section>
       <section class="card"><div class="card-h"><h2>🙋 ${L('הפרופיל שלי', 'My profile')}</h2><span class="pill ${filled === 4 ? 'mint' : ''}">${filled}/4</span></div>
@@ -39,9 +49,9 @@
     }
   };
   function appRow(a) {
-    const { L, esc, fmtDate } = K(), s = st(a.status), late = a.next && a.next < today();
+    const { L, esc, fmtDate } = K(), s = st(a.status), late = a.next && a.next < today(), up = { saved: 'applied', applied: 'interview', interview: 'offer' }[a.status];
     return `<li class="item"><button class="i-main" data-act="app" data-id="${a.id}"><span class="t-emoji" aria-hidden="true">${s[1]}</span><span class="t-txt"><b>${esc(a.role)}</b><span class="meta"><span>🏢 ${esc(a.company)}</span><span>${stLabel(a.status)}</span>${a.next ? `<span class="${late ? 'due-late' : a.next === today() ? 'due-today' : ''}">⏰ ${fmtDate(a.next, { day: 'numeric', month: 'short' })}</span>` : ''}</span></span></button>
-      <button class="i-btn" data-act="write-for" data-id="${a.id}" aria-label="${L('כתיבת מכתב ל', 'Write a text for ')}${esc(a.company)}" title="${L('כתיבת מכתב', 'Write a text')}">✍️</button></li>`;
+      ${up ? `<button class="step-b" data-act="advance" data-id="${a.id}" data-to="${up}" aria-label="${L('קידום אל', 'Move to')} ${stLabel(up)}: ${esc(a.company)}">${st(up)[1]}<span> ${stLabel(up)}</span></button>` : ''}<button class="i-btn" data-act="write-for" data-id="${a.id}" aria-label="${L('כתיבת מכתב ל', 'Write a text for ')}${esc(a.company)}" title="${L('כתיבת מכתב', 'Write a text')}">✍️</button></li>`;
   }
 
   /* ---------- search ---------- */
@@ -54,6 +64,11 @@
         <div class="field" style="margin:12px 0"><span>📍 ${L('עיר', 'City')}</span><select id="city" aria-label="${L('עיר', 'City')}">${cities.map((c, i) => `<option value="${i}" ${i === city ? 'selected' : ''}>${c || L('כל הארץ', 'Anywhere in Israel')}</option>`).join('')}</select></div>
         <section class="card"><div class="card-h"><h2>${R.e} ${L(R.he, R.en)}</h2></div><div class="row" style="margin-bottom:12px">${R.tags.map(t => `<span class="pill lilac">${esc(t)}</span>`).join('')}</div>
           <div class="sites">${J().sites.map(s => `<a class="site" href="${esc(s.url(R.q, J().citiesEn[city], R.qh + (J().cities[city] ? ' ' + J().cities[city] : '')))}" target="_blank" rel="noopener" data-act="opened" data-s="${s.name}"><span aria-hidden="true">${s.e}</span><b>${s.name}</b><small>${L('פתיחה', 'Open')} ↗</small></a>`).join('')}</div></section>
+        <section class="card"><div class="card-h"><h2>🧲 ${L('כמה המשרה מתאימה לי?', 'How well does the job fit me?')}</h2></div>
+          <p class="muted" style="margin-top:0">${L('מדביקים את המודעה, ורואים מה כבר יש לך ומה כדאי להוסיף לקורות החיים. הכל נבדק כאן בדפדפן.', 'Paste the ad and see what you already have and what to add to your CV. It all happens in your browser.')}</p>
+          <form class="form" data-form="fit"><label class="field"><span class="sr">${L('טקסט המודעה', 'The ad text')}</span><textarea name="ad" id="ad" dir="auto" required placeholder="${L('מדביקים כאן את דרישות התפקיד...', 'Paste the job requirements here...')}">${esc(ad)}</textarea></label>
+          <div class="actions"><button class="btn primary">🧲 ${L('בדיקת התאמה', 'Check the fit')}</button><button type="button" class="btn soft" data-act="ad-demo">🧪 ${L('מודעה לדוגמה', 'Sample ad')}</button></div></form>
+          <div id="fit" role="status">${fitHtml()}</div></section>
         <section class="card"><div class="card-h"><h2>➕ ${L('מצאת משרה? שומרים אותה', 'Found a job? Save it')}</h2></div>
           <form class="form" data-form="quick-add"><div class="grid2"><label class="field"><span>${L('תפקיד', 'Role')}</span><input name="role" required value="${esc(L(R.he, R.en))}"></label><label class="field"><span>${L('חברה', 'Company')}</span><input name="company" required placeholder="${L('שם החברה', 'Company name')}"></label></div>
           <label class="field"><span>${L('קישור למשרה', 'Job link')} <small class="hint">(${L('לא חובה', 'optional')})</small></span><input type="url" name="link" dir="ltr" placeholder="https://"></label>
@@ -63,8 +78,55 @@
           <li>${L('פרויקט עם קישור לאתר חי שווה יותר מעשר שורות של כישורים.', 'One project with a live link beats ten lines of skills.')}</li>
           <li>${L('לא ענו תוך שבוע? שולחים הודעת מעקב קצרה. Jobly כותב אותה בשבילך.', 'No answer in a week? Send a short follow up. Jobly writes it for you.')}</li></ul></section>`;
     },
-    after(root) { const s = root.querySelector('#city'); if (s && !s.dataset.on) { s.dataset.on = 1; s.onchange = () => { city = +s.value; K().refresh(); }; } }
+    after(root) { const s = root.querySelector('#city'); if (s && !s.dataset.on) { s.dataset.on = 1; s.onchange = () => { city = +s.value; K().refresh(); }; } const t = root.querySelector('#ad'); if (t && !t.dataset.on) { t.dataset.on = 1; t.oninput = () => { ad = t.value; }; } }
   };
+  /* compare the ad with the skills in the profile */
+  function checkFit(text) {
+    const mine = `${prof.skills || ''} ${prof.projects || ''} ${prof.degree || ''}`, want = P().skills.filter(([, re]) => re.test(text)).map(([n, re]) => [n, re.test(mine)]);
+    const sem = text.match(/(\d)\s*סמסטרים|(\d)\s*semesters/i), days = text.match(/(\d)\s*ימים|(\d)\s*days/i);
+    fit = { want, have: want.filter(x => x[1]).length, sem: sem && (sem[1] || sem[2]), days: days && (days[1] || days[2]), noProfile: !prof.skills };
+  }
+  function fitHtml() {
+    if (!fit) return ''; const { L, esc } = K(), n = fit.want.length, pct = n ? Math.round(fit.have / n * 100) : 0;
+    if (!n) return `<p class="note">🤔 ${L('לא זיהיתי טכנולוגיות במודעה. כדאי להדביק את חלק הדרישות.', 'No technologies found in the ad. Try pasting the requirements part.')}</p>`;
+    return `<div class="fit"><div class="ring" style="--p:${pct}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bgc" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><b>${pct}%</b></div>
+      <div class="grow"><b>${fit.noProfile ? L('הפרופיל עוד ריק, אז אי אפשר לדעת מה כבר יש לך', 'Your profile is still empty, so we cannot tell what you have') : pct >= 60 ? L('התאמה טובה, שווה לשלוח היום', 'A good fit, worth sending today') : pct >= 30 ? L('יש בסיס. מדגישים את מה שיש, ושולחים', 'A real base. Highlight what you have and send it') : L('פער גדול, אבל דרישות הן לא רשימת מכולת. אם זה מעניין, מגישים', 'A big gap, but requirements are a wish list. If it interests you, apply')}</b>
+      <div class="fit-t">${fit.want.map(([s, ok]) => `<span class="${ok ? 'ok' : ''}">${ok ? '✓' : '+'} ${esc(s)}</span>`).join('')}</div>
+      ${fit.sem ? `<p class="muted">🎓 ${L(`מבקשים ${fit.sem} סמסטרים עד סוף התואר. הרבה חברות מתגמשות, אז כדאי לשלוח גם אם זה לא מדויק.`, `They ask for ${fit.sem} semesters left. Many companies are flexible, so apply even if it is not exact.`)}</p>` : ''}
+      <div class="actions">${fit.noProfile ? `<button class="btn soft" data-act="profile">🙋 ${L('מילוי הפרופיל', 'Fill in the profile')}</button>` : ''}<button class="btn soft" data-act="save-ad">🔖 ${L('שמירה למעקב', 'Save to the tracker')}</button><button class="btn soft" data-go="practice">🎤 ${L('תרגול לראיון', 'Practice the interview')}</button></div></div></div>`;
+  }
+
+  /* ---------- interview practice ---------- */
+  const deck = () => P().cards.map((c, i) => ({ ...c, i })).filter(c => pg === 'all' || c.g === pg);
+  const practice = {
+    body() {
+      const { L, esc, chips, EN } = K(), d = deck(); pi = (pi + d.length) % d.length; const c = d[pi], gr = P().groups.find(x => x[0] === c.g), done = d.filter(x => known[x.i]).length;
+      return `<div class="page-h"><h1>🎤 ${L('תרגול לראיון', 'Interview practice')}</h1></div>
+        <p class="tag-tip">${L('עונים בקול, הופכים את הכרטיס ורואים מה כדאי שיהיה בתשובה.', 'Answer out loud, flip the card and see what a good answer includes.')}</p>
+        ${chips('pg', [['all', `🗂️ ${L('הכל', 'All')}`], ...P().groups.map(x => [x[0], `${x[1]} ${L(x[2], x[3])}`])], pg, 'scroll')}
+        <div class="p-bar" role="img" aria-label="${L(`${done} מתוך ${d.length} מוכנות`, `${done} of ${d.length} ready`)}">${d.map((x, i) => `<i class="${known[x.i] ? 'ok' : ''} ${i === pi ? 'on' : ''}"></i>`).join('')}</div>
+        <div class="flip ${flipped ? 'is-back' : ''}" id="flip"><div class="flip-in">
+          <div class="flip-f" ${flipped ? 'inert' : ''}><span class="pill">${gr[1]} ${L(gr[2], gr[3])}</span><h2>${esc(EN() ? c.en : c.he)}</h2><p class="muted" id="p-time">${t0 ? '' : L('עד שתי דקות לתשובה', 'Up to two minutes per answer')}</p><button class="btn soft" data-act="flip">🔄 ${L('מה כדאי להגיד?', 'What should I say?')}</button></div>
+          <div class="flip-b" ${flipped ? '' : 'inert'}><h2>💡 ${L('תשובה טובה כוללת', 'A good answer includes')}</h2><ul>${(EN() ? c.te : c.th).map(x => `<li>${esc(x)}</li>`).join('')}</ul><button class="btn soft" data-act="flip">🔄 ${L('חזרה לשאלה', 'Back to the question')}</button></div></div></div>
+        <div class="actions p-act"><button class="btn soft" data-act="p-go" data-d="-1">${L('→ הקודמת', '← Previous')}</button>
+          <button class="btn ${rec ? 'primary' : 'soft'}" data-act="rec" aria-pressed="${!!rec}">${rec ? `⏹️ ${L('עצירה', 'Stop')}` : `🎙️ ${L('להקליט את עצמי', 'Record myself')}`}</button>
+          <button class="btn primary" data-act="p-ok">${known[c.i] ? `✓ ${L('מוכנה', 'Ready')}` : `👍 ${L('השאלה הזאת מוכנה', 'I am ready for this one')}`}</button>
+          <button class="btn soft" data-act="p-go" data-d="1">${L('הבאה ←', 'Next →')}</button></div>
+        ${recUrl && !rec ? `<section class="card"><h2 style="margin-bottom:10px">🎧 ${L('ככה זה נשמע', 'This is how it sounds')}</h2><audio controls src="${recUrl}" style="width:100%"></audio><p class="muted" style="margin:8px 0 0">${L('ההקלטה נשארת רק כאן ונמחקת כשסוגרים את הדף.', 'The recording stays only here and is gone when you close the page.')}</p></section>` : ''}`;
+    }
+  };
+  function stopRec() { try { rec && rec.state !== 'inactive' && rec.stop(); } catch { } clearInterval(tick); t0 = 0; }
+  async function startRec() {
+    const { L, toast, refresh } = K();
+    if (!navigator.mediaDevices || !window.MediaRecorder) { toast(L('🎙️ הדפדפן לא תומך בהקלטה', '🎙️ This browser cannot record')); return; }
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ audio: true }), parts = [];
+      rec = new MediaRecorder(s); rec.ondataavailable = e => parts.push(e.data);
+      rec.onstop = () => { s.getTracks().forEach(t => t.stop()); if (recUrl) URL.revokeObjectURL(recUrl); recUrl = URL.createObjectURL(new Blob(parts, { type: rec.mimeType })); rec = null; if (K().tab === 'practice') refresh(); };
+      rec.start(); t0 = Date.now(); refresh();
+      clearInterval(tick); tick = setInterval(() => { const e = document.getElementById('p-time'), n = Math.floor((Date.now() - t0) / 1000); if (e) { e.textContent = `🔴 ${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}${n >= 90 ? ' · ' + L('זמן לסכם', 'time to wrap up') : ''}`; } if (n >= 180 || K().tab !== 'practice') stopRec(); }, 500);
+    } catch { toast(L('🎙️ צריך לאשר את המיקרופון כדי להקליט', '🎙️ Allow the microphone to record')); }
+  }
 
   /* ---------- tracker ---------- */
   const tracker = {
@@ -74,7 +136,8 @@
       const list = apps.filter(a => sFilter === 'all' || a.status === sFilter).sort((a, b) => (b.updated || 0) - (a.updated || 0));
       return `<div class="page-h"><h1>📌 ${L('מעקב הגשות', 'Application tracker')}</h1><div class="page-btns"><button class="btn soft" data-act="new-app" style="min-height:42px;padding:0 14px">➕<span class="bt"> ${L('הגשה', 'Application')}</span></button></div></div>
         ${chips('sf', [['all', `🗂️ ${L('הכל', 'All')} <span class="cnt">${apps.length}</span>`], ...ST.map(s => [s[0], `${s[1]} ${L(s[2], s[3])} <span class="cnt">${cnt(s[0])}</span>`])], sFilter, 'scroll')}
-        ${apps.length ? `<div class="funnel" aria-hidden="true">${ST.slice(0, 4).map(s => `<div style="--w:${Math.max(8, Math.round(cnt(s[0]) / Math.max(1, apps.length) * 100))}%"><span>${s[1]}</span><i></i><b>${cnt(s[0])}</b></div>`).join('')}</div>` : ''}
+        ${apps.length ? `<div class="funnel" aria-hidden="true">${ST.slice(0, 4).map(s => `<div style="--w:${cnt(s[0]) ? Math.max(8, Math.round(cnt(s[0]) / Math.max(1, apps.length) * 100)) : 0}%"><span>${s[1]}</span><i></i><b>${cnt(s[0])}</b></div>`).join('')}</div>` : ''}
+        ${apps.some(x => x.demo) ? `<p class="note">🧪 ${L('יש כאן הגשות לדוגמה.', 'There are sample applications here.')} <button class="link-btn" data-act="demo-off">${L('מחיקת הדוגמאות', 'Remove samples')}</button></p>` : ''}
         ${list.length ? `<ul class="list">${list.map(appRow).join('')}</ul>` : empty('🗂️', apps.length ? L('אין הגשות בסטטוס הזה.', 'No applications with this status.') : L('עוד אין הגשות. מוצאים משרה בחיפוש ושומרים אותה כאן.', 'No applications yet. Find a job in Search and save it here.'), apps.length ? '' : `<button class="btn primary" data-go="search">🔎 ${L('לחיפוש', 'To search')}</button> <button class="btn soft" data-act="new-app">➕ ${L('הוספה ידנית', 'Add manually')}</button>`)}`;
     }
   };
@@ -179,8 +242,9 @@ ${EN() ? 'Keep it short, warm and specific. Return only the text.' : 'קצר, ח
       <form class="form" data-form="key"><label class="field"><span>${L('מפתח API', 'API key')}</span><input type="password" name="key" dir="ltr" autocomplete="off" value="${esc(store.get('key', ''))}" placeholder="AIza..."><small class="hint">${L('נשמר רק בדפדפן הזה.', 'Kept only in this browser.')} <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">${L('איך משיגים מפתח?', 'How do I get a key?')}</a></small></label>
       <div class="actions"><button class="btn primary">💾 ${L('שמירה', 'Save')}</button>${store.get('key', '') ? `<button type="button" class="btn soft" data-act="key-off">🔌 ${L('ניתוק', 'Disconnect')}</button>` : ''}</div></form>`);
   }
-  function upsert(id, data) {
-    const { L, toast, refresh, confetti } = K();
+  function upsert(id, data, quiet) {
+    const { L, refresh, confetti } = K(), toast = quiet ? () => { } : K().toast;
+    if (data.status && data.status !== 'saved') { const o = apps.find(x => x.id === id); if (!o || !o.sentAt) data.sentAt = Date.now(); }
     if (id) { const a = apps.find(x => x.id === id), was = a.status; Object.assign(a, data, { updated: Date.now() }); if (a.status === 'offer' && was !== 'offer') confetti(innerWidth / 2, 200, 90); else if (a.status === 'interview' && was !== 'interview') confetti(innerWidth / 2, 200, 40); toast(`💾 ${L('עודכן', 'Updated')}`); }
     else { apps.push({ id: K().uid(), created: Date.now(), updated: Date.now(), status: 'saved', next: '', notes: '', link: '', ...data }); toast(`🔖 ${L('נשמר למעקב', 'Saved to the tracker')}`); }
     save(); refresh();
@@ -196,21 +260,39 @@ ${EN() ? 'Keep it short, warm and specific. Return only the text.' : 'קצר, ח
     terms: { he: 'Jobly לא קשור לאתרי הדרושים שאליהם הוא מקשר. כדאי לקרוא כל טקסט שנוצר לפני ששולחים אותו.', en: 'Jobly is not connected to the job sites it links to. Read every generated text before sending it.' },
     help: [['🔎', 'מחפשים בכל האתרים', 'בוחרים תחום ועיר ופותחים חיפוש מוכן ב־LinkedIn, AllJobs, Drushim ועוד.', 'Search every site', 'Pick a field and a city and open a ready search on LinkedIn, AllJobs, Drushim and more.'],
       ['📌', 'עוקבים אחרי כל הגשה', 'שמורה, הוגשה, ראיון, הצעה. עם תאריך לצעד הבא, כדי ששום דבר לא יתפספס.', 'Track every application', 'Saved, applied, interview, offer. With a next step date so nothing slips.'],
+      ['🧲', 'בודקים התאמה', 'מדביקים מודעה ורואים אילו כישורים כבר יש לך ומה להוסיף.', 'Check the fit', 'Paste an ad and see which skills you have and what to add.'],
+      ['🎤', 'מתכוננים לראיון', 'כרטיסי שאלות עם נקודות לתשובה, והקלטה כדי לשמוע את עצמך.', 'Get ready for the interview', 'Question cards with answer points, and a recorder to hear yourself.'],
       ['✍️', 'כותבים בלחיצה', 'מכתב מקדים, מעקב, תודה אחרי ראיון והודעה למגייס, עם הפרטים שלך.', 'Write in one tap', 'Cover letter, follow up, thank you note and a recruiter message, with your details.'],
       ['🤖', 'כתיבה עם AI', 'כל טקסט נכתב עם Gemini במיוחד למשרה, בלי מפתח ובלי הגדרות.', 'Writing with AI', 'Every text is written with Gemini for the job, no key and no setup.']],
-    views: [{ id: 'home', icon: '🏠', he: 'בית', en: 'Home', ...home }, { id: 'search', icon: '🔎', he: 'חיפוש', en: 'Search', ...search }, { id: 'tracker', icon: '📌', he: 'מעקב', en: 'Tracker', ...tracker }, { id: 'write', icon: '✍️', he: 'כתיבה', en: 'Write', ...write }],
+    views: [{ id: 'home', icon: '🏠', he: 'בית', en: 'Home', ...home }, { id: 'search', icon: '🔎', he: 'חיפוש', en: 'Search', ...search }, { id: 'tracker', icon: '📌', he: 'מעקב', en: 'Tracker', ...tracker }, { id: 'write', icon: '✍️', he: 'כתיבה', en: 'Write', ...write }, { id: 'practice', icon: '🎤', he: 'ראיון', en: 'Interview', ...practice }],
     badges: () => ({ tracker: apps.filter(a => a.next && a.next <= today() && !['offer', 'no'].includes(a.status)).length }),
     fab: t => t === 'tracker' || t === 'home' ? K().L('הגשה חדשה', 'New application') : null,
     onFab() { appSheet(); },
-    onChip(g, v) { if (g === 'sf') { sFilter = v; K().refresh(); } if (g === 'role') { role = v; K().refresh(); } if (g === 'kind') { kind = v; draft = ''; K().refresh(); } },
-    init() { apps = K().store.get('apps', []); prof = K().store.get('prof', {}); },
+    onChip(g, v) { if (g === 'sf') { sFilter = v; K().refresh(); } if (g === 'role') { role = v; K().refresh(); } if (g === 'pg') { pg = v; pi = 0; flipped = false; K().refresh(); } if (g === 'kind') { kind = v; draft = ''; K().refresh(); } },
+    init() { apps = K().store.get('apps', []); prof = K().store.get('prof', {}); known = K().store.get('known', {}); goal = K().store.get('goal', 5); },
     forms: {
+      fit(f, d) { ad = String(d.get('ad')).trim(); checkFit(ad); K().refresh(); setTimeout(() => document.getElementById('fit')?.scrollIntoView({ block: 'nearest', behavior: K().calm() ? 'auto' : 'smooth' }), 60); if (fit.want.length && fit.have / fit.want.length >= .6) K().confetti(innerWidth / 2, 240, 40); },
       'quick-add'(f, d) { upsert(null, { role: d.get('role').trim(), company: d.get('company').trim(), link: d.get('link').trim() }); f.reset(); },
       app(f, d) { const id = f.dataset.id; K().closeSheet(); upsert(id, { role: d.get('role').trim(), company: d.get('company').trim(), status: d.get('status') || 'saved', next: d.get('next') || '', link: d.get('link').trim(), notes: d.get('notes').trim() }); },
       prof(f, d) { ['name', 'degree', 'skills', 'projects', 'email', 'phone', 'linkedin'].forEach(k => prof[k] = String(d.get(k) || '').trim()); save(); K().closeSheet(); K().refresh(); K().toast(K().L('✅ הפרופיל נשמר', '✅ Profile saved')); },
       key(f, d) { const k = String(d.get('key') || '').trim(); K().store.set('key', k); K().closeSheet(); K().refresh(); K().toast(k ? K().L('🤖 Gemini מחובר', '🤖 Gemini connected') : K().L('🔌 המפתח הוסר', '🔌 Key removed')); }
     },
     acts: {
+      goal(a) { goal = Math.max(1, Math.min(12, goal + +a.dataset.d)); K().store.set('goal', goal); K().refresh(); document.querySelector(`[data-act="goal"][data-d="${a.dataset.d}"]`)?.focus({ preventScroll: true }); },
+      advance(a) { const x = apps.find(y => y.id === a.dataset.id), old = { status: x.status, sentAt: x.sentAt }, r = a.getBoundingClientRect(); upsert(x.id, { status: a.dataset.to }, true); window.Play && a.dataset.to === 'applied' && Play.go(r.left + r.width / 2, r.top); K().toast(`${st(x.status)[1]} ${K().esc(x.company)}: ${stLabel(x.status)}`, { undo: () => { Object.assign(x, old); save(); K().refresh(); } }); },
+      demo() {
+        const L = K().L, now = Date.now();
+        [['Wix', L('סטודנט/ית לפיתוח', 'Software student'), 'applied', 2], ['monday.com', L('סטודנט/ית Frontend', 'Frontend student'), 'interview', 1], ['Intel', L('סטודנט/ית ML', 'ML student'), 'saved', 4], ['Check Point', L('סטודנט/ית QA', 'QA student'), 'applied', 6]]
+          .forEach(([company, role, status, n], i) => apps.push({ id: K().uid(), demo: true, company, role, status, next: inDays(n), link: '', notes: '', created: now - i * 36e5, updated: now - i * 36e5, sentAt: status === 'saved' ? 0 : now }));
+        save(); K().refresh(); K().toast(L('🧪 נוספו 4 הגשות לדוגמה', '🧪 4 sample applications added'), { ms: 8000, undo: () => { apps = apps.filter(x => !x.demo); save(); K().refresh(); } });
+      },
+      'demo-off'() { const old = apps; apps = apps.filter(x => !x.demo); save(); K().refresh(); K().toast(K().L('🧹 הדוגמאות נמחקו', '🧹 Samples removed'), { undo: () => { apps = old; save(); K().refresh(); } }); },
+      'ad-demo'() { ad = K().L('דרוש/ה סטודנט/ית לפיתוח תוכנה בתל אביב, 3 ימים בשבוע.\nדרישות: 3 סמסטרים לפחות עד סוף התואר, ניסיון ב־Python או Java, היכרות עם React ו־JavaScript, עבודה עם Git ו־SQL.\nיתרון: Docker, Linux.', 'Software engineering student in Tel Aviv, 3 days a week.\nRequirements: at least 3 semesters left, Python or Java, React and JavaScript, Git and SQL.\nPlus: Docker, Linux.'); checkFit(ad); K().refresh(); },
+      'save-ad'() { const R = J().roles.find(r => r.id === role); appSheet(null, { role: K().L(R.he, R.en), notes: ad.slice(0, 1900) }); },
+      flip() { flipped = !flipped; const f = document.getElementById('flip'); f.classList.toggle('is-back', flipped); f.querySelector('.flip-f').inert = flipped; f.querySelector('.flip-b').inert = !flipped; f.querySelector(flipped ? '.flip-b .btn' : '.flip-f .btn').focus({ preventScroll: true }); },
+      'p-go'(a) { stopRec(); pi += +a.dataset.d; flipped = false; K().refresh(); },
+      'p-ok'(a) { const d = deck(), c = d[pi]; known[c.i] = !known[c.i]; if (!known[c.i]) delete known[c.i]; K().store.set('known', known); stopRec(); if (known[c.i]) { if (d.every(x => known[x.i])) K().confetti(innerWidth / 2, 220, 90); else { pi++; flipped = false; } } K().refresh(); },
+      rec() { rec ? stopRec() : startRec(); },
       app(a) { appSheet(a.dataset.id); }, 'new-app'() { appSheet(); },
       'del-app'(a) { const i = apps.findIndex(x => x.id === a.dataset.id); if (i < 0) return; const [x] = apps.splice(i, 1); save(); K().closeSheet(); K().refresh(); K().toast(`🗑️ ${K().esc(x.company)} ${K().L('נמחקה', 'deleted')}`, { undo: () => { apps.splice(i, 0, x); save(); K().refresh(); } }); },
       'write-for'(a) { draftFor = a.dataset.id; const x = apps.find(y => y.id === draftFor); kind = x && x.status === 'interview' ? 'thanks' : x && x.status === 'applied' ? 'follow' : 'cover'; draft = ''; K().go('write'); },
